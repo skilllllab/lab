@@ -48,7 +48,7 @@ const Info = window.Info = (() => {
   /* menu a scomparsa con tutte le app, per le impostazioni */
   function menuApp(qui) {
     stile(); const d = E('details', { class: 'info-app' }, E('summary', {}, 'Tutte le app')), g = E('div', {}); d.append(g); let pieno = false;
-    d.ontoggle = () => { if (pieno || !d.open || !window.Legami) return; pieno = true; const base = QUI.replace(/info\.js.*$/, ''), l = Legami.tutte(); g.append(E('a', { href: /github\.io$/.test(location.hostname) || window.PROVA_CASSA ? '/lab/' : base + '../index.html', class: 'su' }, 'Vai alla Suite Lab'), ...l.map(n => { const i = Legami.ICONA[n], u = Legami.apri(n, QUI); return E('a', { href: u, 'aria-current': n === qui ? 'page' : null }, E('img', { src: base + (i.includes('.') ? i : i + '.svg'), alt: '', width: 34, height: 34, loading: 'lazy' }), E('span', {}, n)); })); };
+    d.ontoggle = () => { if (pieno || !d.open || !window.Legami) return; pieno = true; const base = QUI.replace(/info\.js.*$/, ''), l = Legami.tutte(); g.append(E('a', { href: /(github\.io|skilllllab\.com)$/.test(location.hostname) || window.PROVA_CASSA ? '/lab/' : base + '../index.html', class: 'su' }, 'Vai alla Suite Lab'), ...l.map(n => { const i = Legami.ICONA[n], u = Legami.apri(n, QUI); return E('a', { href: u, 'aria-current': n === qui ? 'page' : null }, E('img', { src: base + (i.includes('.') ? i : i + '.svg'), alt: '', width: 34, height: 34, loading: 'lazy' }), E('span', {}, n)); })); };
     return d;
   }
   function condividi(app, coi) {

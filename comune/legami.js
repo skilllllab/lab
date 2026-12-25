@@ -1,7 +1,7 @@
 'use strict';
 /* Da un'app all'altra, quando c'entra, e i modi per mandarla a qualcuno. Lo carica info.js, che disegna le finestre. */
 const Legami = window.Legami = (() => {
-  const WEB = 'https://musca97.github.io/', FUORI = { FocusLab: WEB + 'focuslab/', LearnLab: WEB + 'learnlab/', PhoneLab: WEB + 'telefono-facile/', RouterLab: WEB + 'Router-Lab/' };
+  const WEB = 'https://skilllllab.github.io/', FUORI = { FocusLab: WEB + 'focuslab/', LearnLab: WEB + 'learnlab/', PhoneLab: WEB + 'telefono-facile/', RouterLab: WEB + 'Router-Lab/' };
   const PROPRIE = { VideoLab: '../../VideoLab/index.html', PreventivoLab: '../../PreventivoLab/index.html', MemoryLab: '../../Tecniche di memoria/index.html', PhoneLab: '../../App corso android ed apple/index.html', LearnLab: '../../App corso pc da zero/index.html', RouterLab: '../../Routerlab/index.html', 'O vinci o smetti': '../../O vinci o smetti/index.html' };
   /* da dove: [dove, perché] */
   const VERSO = {
@@ -42,7 +42,7 @@ const Legami = window.Legami = (() => {
   const ICONA = { OggiLab: 'oggi', FocusLab: 'focus.png', LearnLab: 'computer', PhoneLab: 'telefono', RouterLab: 'router', CreatorLab: 'creator', VideoLab: 'video', PreventivoLab: 'preventivo', MemoryLab: 'memoria', EnglishLab: 'english', PianoLab: 'piano', RimaLab: 'rima', ParlaLab: 'parla', CodiceLab: 'codice', TastieraLab: 'tastiera', RipassoLab: 'ripasso', ViaggioLab: 'viaggio', LibroLab: 'libro', RespiroLab: 'respiro', 'O vinci o smetti': 'vinci', CurriculumLab: 'curriculum', SportLab: 'sport', SoldiLab: 'soldi', BorsaLab: 'borsa', TruffaLab: 'truffa', NotizieLab: 'notizie', SpecchioLab: 'specchio', MeccanicoLab: 'meccanico', SonnoLab: 'sonno', RicordiLab: 'ricordi', LiberoLab: 'libero', PercorsoLab: 'percorso' };
   /* le app nuove entrano nei collegamenti solo quando sono finite */
   const IN_ARRIVO = ['BorsaLab', 'SpecchioLab', 'MeccanicoLab', 'SonnoLab', 'RicordiLab', 'LiberoLab', 'PercorsoLab'];
-  const online = () => /github\.io$/.test(location.hostname), cartella = n => n === 'O vinci o smetti' ? 'OVinciOSmetti' : n;
+  const online = () => /(github\.io|skilllllab\.com)$/.test(location.hostname), cartella = n => n === 'O vinci o smetti' ? 'OVinciOSmetti' : n;
   /* l'indirizzo da mandare è sempre quello pubblico; quello da aprire, sul computer di Antonio, è il file */
   const pubblico = n => !n ? WEB + 'lab/' : FUORI[n] || WEB + 'lab/' + cartella(n) + '/';
   const apri = (n, qui) => online() || !qui || n === 'FocusLab' ? pubblico(n) : window.PROVA_CASSA ? new URL(pubblico(n)).pathname : new URL(PROPRIE[n] || '../' + n + '/index.html', qui).href;

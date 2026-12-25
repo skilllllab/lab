@@ -6,10 +6,10 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
    Mai mettere qui le chiavi di RouterLab: fra i suoi dati c'è la chiave dell'AI, che non deve finire in una copia. */
 const APP_LAB = [
   { n: 'OggiLab', i: 'oggi', t: 'Ti propone ogni giorno una cosa piccola da fare.', per: 'bene', tipo: 'gratis', chiave: 'oggilab.v1', chiave2: 'lab.diario.v1', qui: 'OggiLab/index.html' },
-  { n: 'FocusLab', i: 'focus.png', t: 'Organizzi la giornata, le abitudini e il diario.', per: 'lavoro', tipo: 'gratis', online: 'https://musca97.github.io/focuslab/' },
-  { n: 'LearnLab', i: 'computer', t: 'Impari a usare il computer, da zero ad avanzato.', per: 'imparare', tipo: 'gratis', online: 'https://musca97.github.io/learnlab/' },
-  { n: 'PhoneLab', i: 'telefono', t: 'Impari a usare il telefono, un passo alla volta.', per: 'imparare', tipo: 'gratis', qui: '../App corso android ed apple/index.html', online: 'https://musca97.github.io/telefono-facile/' },
-  { n: 'RouterLab', i: 'router', t: 'Scrive meglio le richieste per l\'AI e ti dice quale usare.', per: 'lavoro', tipo: 'gratis', online: 'https://musca97.github.io/Router-Lab/' },
+  { n: 'FocusLab', i: 'focus.png', t: 'Organizzi la giornata, le abitudini e il diario.', per: 'lavoro', tipo: 'gratis', online: 'https://skilllllab.github.io/focuslab/' },
+  { n: 'LearnLab', i: 'computer', t: 'Impari a usare il computer, da zero ad avanzato.', per: 'imparare', tipo: 'gratis', online: 'https://skilllllab.github.io/learnlab/' },
+  { n: 'PhoneLab', i: 'telefono', t: 'Impari a usare il telefono, un passo alla volta.', per: 'imparare', tipo: 'gratis', qui: '../App corso android ed apple/index.html', online: 'https://skilllllab.github.io/telefono-facile/' },
+  { n: 'RouterLab', i: 'router', t: 'Scrive meglio le richieste per l\'AI e ti dice quale usare.', per: 'lavoro', tipo: 'gratis', online: 'https://skilllllab.github.io/Router-Lab/' },
   { n: 'CreatorLab', i: 'creator', t: 'Impari a parlare in video, a usare OBS e a pubblicare.', per: 'creare', tipo: 'gratis', chiave: 'creatorlab.v1', qui: 'CreatorLab/index.html' },
   { n: 'VideoLab', i: 'video', t: 'Prepari un video per YouTube, dall\'idea alla copertina.', per: 'creare', tipo: 'gratis', chiave: 'videolab.v1', qui: '../VideoLab/index.html', online: 'VideoLab/' },
   { n: 'PreventivoLab', i: 'preventivo', t: 'Fai preventivi e sai sempre chi deve ancora pagarti.', per: 'lavoro', tipo: 'gratis', chiave: 'preventivolab.v1', qui: '../PreventivoLab/index.html', online: 'PreventivoLab/' },

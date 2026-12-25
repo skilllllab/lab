@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benvenuto nel nuovo sito · Suite Lab</title><meta name="robots" content="noindex"><meta name="theme-color" content="#2fc0b0"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona.svg"><link rel="apple-touch-icon" href="icona-192.png">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;color:#07211f;background:radial-gradient(circle at 15px 15px,#1b9485 0 2.8px,transparent 3.4px) 0 0/30px 30px #2fc0b0;font:18px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(600px,100%);background:#fff;border-radius:10px;padding:30px 24px 26px;box-shadow:0 24px 50px -18px rgba(3,40,36,.6)}
+h1{font:800 clamp(2.2rem,10.5vw,3.6rem)/.95 "Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:-.015em;margin:0 0 16px}p{margin:0 0 16px}h2{font-size:1.2rem;margin:0 0 6px}
+a.b,button{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;padding:8px 16px;margin:0 0 12px;border:2px solid #07211f;border-radius:8px;background:none;color:inherit;font:700 1.15rem/1.25 "Segoe UI",system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+.pieno{background:#07211f!important;color:#fff!important}:focus-visible{outline:4px solid #e08a00;outline-offset:3px}section{border-top:2px solid #d5dfe1;padding-top:18px;margin-top:8px}ol{margin:0 0 14px;padding-left:24px}li{margin:4px 0}
+@media(prefers-color-scheme:dark){main{background:#141c1e;color:#eef3f3}a.b,button{border-color:#eef3f3}.pieno{background:#2fc0b0!important;border-color:#2fc0b0!important;color:#07211f!important}section{border-color:#37454a}}
+</style></head><body><main>
+<h1 id="tit">Eccoci, sei nel nuovo sito</h1>
+<p id="che" role="status">Un attimo, sistemo le tue cose.</p>
+<div id="scelta" hidden><button type="button" class="pieno" id="qui">Tieni quello che c'è già qui</button><button type="button" id="vecchi">Usa quello del vecchio sito</button></div>
+<a class="b pieno" id="apri" href="./" hidden>Apri le app</a>
+<section id="inst" hidden><h2>Metti l'icona sul telefono</h2><p>Così si apre come un'app, anche senza internet. Se avevi quella vecchia, toglila.</p>
+<button type="button" id="installa" hidden>Installa Suite Lab</button>
+<ol id="iphone" hidden><li>Tocca Condividi, il quadrato con la freccia in su.</li><li>Scegli «Aggiungi alla schermata Home».</li><li>Tocca «Aggiungi».</li></ol>
+<ol id="altri" hidden><li>Apri il menu del browser, i tre puntini.</li><li>Scegli «Installa app» oppure «Aggiungi a schermata Home».</li><li>Conferma.</li></ol></section>
+</main><script>
+'use strict';
+/* Riceve i dati dal vecchio indirizzo. Li accetta solo se si arriva davvero da lì, e non cambia quello che c'è già senza chiederlo. */
+const VECCHIO = 'https://musca97.github.io', $ = i => document.getElementById(i), h = location.hash.slice(1), p = Object.fromEntries(h.split('&').filter(Boolean).map(x => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }));
+history.replaceState(null, '', location.pathname);
+let dove = './'; try { const v = decodeURIComponent(p.v || ''); if (/^\/[\w-]/.test(v)) dove = v; } catch (e) {}
+$('apri').href = dove; const daLi = document.referrer.startsWith(VECCHIO + '/');
+const FUORI = /^(lab\.ai\.|routerlab_(gemini|api)|sb-|shopify|supabase|demo-)|token|api[_-]?key/i;
+function fatto(t) { $('scelta').hidden = true; $('che').textContent = t; $('apri').hidden = false; $('inst').hidden = false; }
+async function apri(t) {
+  const s = atob(t.slice(1).replace(/-/g, '+').replace(/_/g, '/')), u = Uint8Array.from(s, c => c.charCodeAt(0));
+  const testo = t[0] === 'g' ? await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(u);
+  const d = JSON.parse(testo); if (!d || typeof d !== 'object' || Array.isArray(d)) throw 0; return Object.entries(d).filter(([k, v]) => typeof v === 'string' && !FUORI.test(k));
+}
+function scrivi(l) { let n = 0; for (const [k, v] of l) { try { localStorage.setItem(k, v); n++; } catch (e) { return false; } } return n === l.length; }
+async function metti(t) {
+  let l; try { l = await apri(t); } catch (e) { return fatto('I dati salvati non sono arrivati interi. Sul vecchio sito ci sono ancora: torna indietro e riprova.'); }
+  const nuovi = l.filter(([k]) => localStorage.getItem(k) === null), diversi = l.filter(([k, v]) => { const q = localStorage.getItem(k); return q !== null && q !== v; });
+  if (!scrivi(nuovi)) return fatto('Non c\'è abbastanza spazio per tutti i dati. Sul vecchio sito ci sono ancora.');
+  const ok = 'Le tue cose sono arrivate. Da oggi usa questo sito.'; if (!diversi.length) return fatto(l.length ? ok : 'Da oggi usa questo sito.');
+  $('che').textContent = 'Alcune app le hai già usate anche qui. Quali dati vuoi tenere?'; $('scelta').hidden = false;
+  $('qui').onclick = () => fatto(ok); $('vecchi').onclick = () => fatto(scrivi(diversi) ? ok : 'Non c\'è abbastanza spazio per tutti i dati. Sul vecchio sito ci sono ancora.');
+}
+if (p.d && daLi) metti(p.d);
+else if (p.m && window.opener) { let t = setTimeout(() => fatto('I dati non sono arrivati. Sul vecchio sito ci sono ancora: torna lì e riprova.'), 20000); addEventListener('message', e => { if (e.origin !== VECCHIO || !e.data || typeof e.data.trasloco !== 'string') return; clearTimeout(t); metti(e.data.trasloco); }, { once: false }); window.opener.postMessage('pronto', VECCHIO); }
+else fatto(p.d ? 'Non sono riuscito a prendere i dati. Sul vecchio sito ci sono ancora: aprilo di nuovo e tocca il pulsante.' : 'Da oggi usa questo sito.');
+/* installazione */
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); $('iphone').hidden = !ios; $('altri').hidden = ios;
+let inv = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); inv = e; $('installa').hidden = false; $('altri').hidden = true; });
+$('installa').onclick = async () => { if (!inv) return; inv.prompt(); await inv.userChoice; inv = null; $('installa').hidden = true; };
+addEventListener('appinstalled', () => { $('installa').hidden = true; $('altri').hidden = true; });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('service-worker.js').catch(() => {});
+</script></body></html>

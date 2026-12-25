@@ -2,7 +2,7 @@
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; connect-src 'self' https:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>NotizieLab</title>
-<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="NotizieLab"><meta property="og:description" content="Le notizie che ti interessano, in un giornale che finisce."><meta property="og:url" content="https://musca97.github.io/lab/NotizieLab/"><meta property="og:image" content="https://musca97.github.io/lab/comune/anteprime/NotizieLab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="NotizieLab"><meta property="og:description" content="Le notizie che ti interessano, in un giornale che finisce."><meta property="og:url" content="https://skilllllab.github.io/lab/NotizieLab/"><meta property="og:image" content="https://skilllllab.github.io/lab/comune/anteprime/NotizieLab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../comune/notizie-192.png">
 <meta name="description" content="Le notizie che ti interessano, in un giornale che finisce."><meta name="theme-color" content="#bf310f"><link rel="icon" href="../comune/notizie.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="../comune/lab.css">
 <style>
@@ -45,7 +45,7 @@ details{border-bottom:1px solid var(--riga)}summary{cursor:pointer;font-weight:7
    e i collegamenti sono solo http o https. */
 const TEMI = [['italia', 'Italia'], ['mondo', 'Mondo'], ['economia', 'Economia'], ['tecnologia', 'Tecnologia'], ['scienza', 'Scienza'], ['sport', 'Sport'], ['cultura', 'Cultura'], ['salute', 'Salute'], ['ambiente', 'Ambiente'], ['giochi', 'Giochi'], ['regioni', 'Regioni']];
 const NOME_TEMA = Object.fromEntries(TEMI), ACCESI = ['italia', 'mondo', 'economia', 'tecnologia', 'scienza', 'sport', 'cultura'];
-const BASE = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'dati/' : 'https://raw.githubusercontent.com/musca97/lab/notizie/';
+const BASE = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'dati/' : 'https://raw.githubusercontent.com/skilllllab/lab/notizie/';
 const KC = 'notizielab.notizie', MAX_FILE = 2000000, ORA = 3600;
 const lista = x => Array.isArray(x) ? x : [], ogg = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
 function indirizzo(x) { if (typeof x !== 'string' || x.length > 600) return ''; try { const u = new URL(x); return u.protocol === 'http:' || u.protocol === 'https:' ? u.href : ''; } catch { return ''; } }

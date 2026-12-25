@@ -1,5 +1,5 @@
 {
- "temi": [{"id": "italia", "nome": "Italia"}, {"id": "mondo", "nome": "Mondo"}, {"id": "economia", "nome": "Economia"}, {"id": "tecnologia", "nome": "Tecnologia"}, {"id": "scienza", "nome": "Scienza"}, {"id": "sport", "nome": "Sport"}, {"id": "cultura", "nome": "Cultura"}, {"id": "salute", "nome": "Salute"}, {"id": "ambiente", "nome": "Ambiente"}, {"id": "giochi", "nome": "Giochi"}, {"id": "regioni", "nome": "Regioni"}],
+ "temi": [{"id": "italia", "nome": "Italia"}, {"id": "mondo", "nome": "Mondo"}, {"id": "economia", "nome": "Economia"}, {"id": "tecnologia", "nome": "Tecnologia"}, {"id": "scienza", "nome": "Scienza"}, {"id": "sport", "nome": "Sport"}, {"id": "cultura", "nome": "Cultura"}, {"id": "salute", "nome": "Salute"}, {"id": "ambiente", "nome": "Ambiente"}, {"id": "giochi", "nome": "Giochi"}, {"id": "regioni", "nome": "Regioni"}, {"id": "pratico", "nome": "Da provare subito"}],
  "fonti": [
   {"id": "ansa", "nome": "ANSA", "tema": "italia", "url": "https://www.ansa.it/sito/ansait_rss.xml", "lingua": "it"},
   {"id": "repubblica", "nome": "Repubblica", "tema": "italia", "url": "https://www.repubblica.it/rss/homepage/rss2.0.xml", "lingua": "it"},
@@ -71,6 +71,14 @@
   {"id": "ansa-trentino", "nome": "ANSA Trentino-Alto Adige", "tema": "regioni", "url": "https://www.ansa.it/trentino/notizie/trentino_rss.xml", "lingua": "it"},
   {"id": "ansa-umbria", "nome": "ANSA Umbria", "tema": "regioni", "url": "https://www.ansa.it/umbria/notizie/umbria_rss.xml", "lingua": "it"},
   {"id": "ansa-valledaosta", "nome": "ANSA Valle d'Aosta", "tema": "regioni", "url": "https://www.ansa.it/valledaosta/notizie/valledaosta_rss.xml", "lingua": "it"},
-  {"id": "ansa-veneto", "nome": "ANSA Veneto", "tema": "regioni", "url": "https://www.ansa.it/veneto/notizie/veneto_rss.xml", "lingua": "it"}
+  {"id": "ansa-veneto", "nome": "ANSA Veneto", "tema": "regioni", "url": "https://www.ansa.it/veneto/notizie/veneto_rss.xml", "lingua": "it"},
+  {"id": "navigaweb", "nome": "Navigaweb", "tema": "pratico", "url": "https://www.navigaweb.net/feeds/posts/default", "lingua": "it"},
+  {"id": "ilsoftware", "nome": "ilSoftware.it", "tema": "pratico", "url": "https://www.ilsoftware.it/feed/", "lingua": "it"},
+  {"id": "pratico-pi", "nome": "Punto Informatico", "tema": "pratico", "url": "https://www.punto-informatico.it/feed/", "lingua": "it"},
+  {"id": "htmlit", "nome": "HTML.it", "tema": "pratico", "url": "https://www.html.it/feed/", "lingua": "it"},
+  {"id": "iphoneitalia", "nome": "iPhoneItalia", "tema": "pratico", "url": "https://www.iphoneitalia.com/feed", "lingua": "it"},
+  {"id": "tuttoandroid", "nome": "TuttoAndroid", "tema": "pratico", "url": "https://www.tuttoandroid.net/feed/", "lingua": "it"},
+  {"id": "smartworld", "nome": "SmartWorld", "tema": "pratico", "url": "https://www.smartworld.it/feed", "lingua": "it"},
+  {"id": "hdblog", "nome": "HDblog", "tema": "pratico", "url": "https://www.hdblog.it/feed/", "lingua": "it"}
  ]
 }

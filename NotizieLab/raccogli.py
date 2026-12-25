@@ -164,9 +164,26 @@ def notizie(radice, fonte, adesso):
     return fuori[:PER_FONTE]
 
 
+# Tema «pratico»: novità su AI, app e strumenti che chi legge può provare. Passa solo chi nomina uno
+# strumento e dice cosa ci si fa; fuori offerte, indiscrezioni, processi, borsa e telefoni in uscita.
+COSA = re.compile(r"\b(app|applicazion\w+|ai|ia|intelligenza artificiale|chatgpt|gemini|claude|copilot|perplexity|notebooklm|canva|grok|assistent\w+|chatbot|strument\w+|tool|software|programm\w+|estension\w+|sit[oi]|online|whatsapp|telegram|instagram|google (maps|foto|traduttore|documenti|drive|calendar|keep)|gmail|browser|chrome|firefox|widget|editor|traduttor\w+|open source|linux)\b")
+USO = re.compile(r"\b(come (usar\w+|fare|creare|si usa|attivar\w+|funziona\w*|provar\w+|scaricar\w+|trasformar\w+|convertir\w+)|ora (può|puoi|permette|si può|gener\w+)|da oggi|disponibil\w+|si potrà|arriva|arrivano|debutta|introduce|lancia|nuov[ao] (funzion\w+|app|strument\w+|modalità|version\w+)|aggiunge|permette|consente|ti aiuta|aiuta a|avvisa|gratis|gratuit[aoie]|senza (installar\w+|registra\w+|abbonament\w+)|alternativ\w+|per (creare|modificare|tradurre|scrivere|organizzare|studiare|imparare|allenar\w+|convertire|scaricare|correre))\b")
+FUORI = re.compile(r"[€%$]|\b(offert[ae]|scont[oi]|promo\w*|black friday|coupon|prezz[oi]|in regalo|euro|leak\w*|rumors?|indiscrezion\w+|render|potrebbe\w*|prepara|prossim\w+|spegne|hackerat\w+|attacc\w+|malware|vulnerabilit\w+|falla|truff\w+|tribunale|caus[ae]|mult[ae]|denunci\w+|antitrust|borsa|azion[ie]|miliard\w+|milion\w+|investi\w+|acquisi\w+|licenzia\w+|ricavi|ceo|editori|governo|ue|galaxy [sz]\d*|iphone \d+|batteria|fotocamer\w+|recensione|scheda tecnica|smart ?tv|luce e gas|vpn|casin\w+|scommess\w+|poker|film|serie tv|streaming|concorso|satellit\w+|data center|chip|sconosciuti|incontri|dating|porn\w*|erotic\w*|trading|bitcoin|crypto|criptovalut\w+|torrent|pirat\w+|crack)\b")
+PROPRIO_AI = re.compile(r"\b(ai|ia|intelligenza artificiale|chatgpt|openai|gemini|claude|copilot|perplexity|notebooklm|grok|chatbot)\b")
+
+
+def pratica(n):
+    titolo, tutto = n['t'].lower(), (n['t'] + ' . ' + n['r']).lower()
+    if not COSA.search(tutto) or not USO.search(tutto) or FUORI.search(titolo):
+        return None
+    return {**n, 'k': 'ai' if PROPRIO_AI.search(titolo) else 'app'}
+
+
 def una(fonte):
     try:
         trovate = notizie(leggi_xml(scarica(fonte['url'])), fonte, int(time.time()))
+        if fonte['tema'] == 'pratico':  # che oggi non ci sia niente di utile non è un guasto
+            return fonte, [x for x in map(pratica, trovate) if x], ''
         return fonte, trovate, '' if trovate else 'nessuna notizia recente con titolo, data e collegamento'
     except Exception as e:  # una fonte rotta non deve fermare le altre
         return fonte, [], f'{type(e).__name__}: {e}'[:160]
@@ -205,6 +222,9 @@ def main():
                 continue
             if errore:  # tengo quelle del giro prima, se ci sono
                 trovate = [x for x in prima if x.get('f') == fonte['id'] and ora - x.get('q', 0) < GIORNI * 86400]
+            elif tema['id'] == 'pratico':  # sono poche: tengo anche quelle dei giorni prima
+                visti = {x['id'] for x in trovate}
+                trovate = trovate + [y for x in prima if x.get('f') == fonte['id'] and x.get('id') not in visti and ora - x.get('q', 0) < GIORNI * 86400 for y in [pratica(x)] if y][:PER_FONTE]
             tutte += trovate
             stato.append({'id': fonte['id'], 'nome': fonte['nome'], 'tema': tema['id'], 'lingua': fonte.get('lingua', 'it'), 'ok': not errore})
         tutte.sort(key=lambda x: -x['q'])

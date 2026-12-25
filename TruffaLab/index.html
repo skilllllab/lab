@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>TruffaLab</title>
-<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="TruffaLab"><meta property="og:description" content="Truffe finte per imparare a riconoscere quelle vere."><meta property="og:url" content="https://musca97.github.io/lab/TruffaLab/"><meta property="og:image" content="https://musca97.github.io/lab/comune/anteprime/TruffaLab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="TruffaLab"><meta property="og:description" content="Truffe finte per imparare a riconoscere quelle vere."><meta property="og:url" content="https://skilllllab.github.io/lab/TruffaLab/"><meta property="og:image" content="https://skilllllab.github.io/lab/comune/anteprime/TruffaLab.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../comune/truffa-192.png">
 <meta name="description" content="Truffe finte per imparare a riconoscere quelle vere, e password da ricordare."><meta name="theme-color" content="#14202b"><link rel="icon" href="../comune/truffa.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="../comune/lab.css">
 <style>
@@ -270,7 +270,7 @@ function vScena(metti, id) {
   metti(finta(), el('h1', {}, s.t), giro ? el('p', { c: 'mut' }, 'Prova ' + (giro.i + 1) + ' di ' + giro.ids.length) : null, corpo);
   arrivo();
 }
-const indirizzoGioco = ids => (/^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname) ? location.origin + location.pathname : window.Legami ? Legami.pubblico('TruffaLab') : 'https://musca97.github.io/lab/TruffaLab/') + '#m=' + ids.map(x => LETTERE[SCENE.findIndex(s => s.id === x)]).join('');
+const indirizzoGioco = ids => (/^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname) ? location.origin + location.pathname : window.Legami ? Legami.pubblico('TruffaLab') : 'https://skilllllab.github.io/lab/TruffaLab/') + '#m=' + ids.map(x => LETTERE[SCENE.findIndex(s => s.id === x)]).join('');
 async function manda(testo, url) {
   if (navigator.share) { try { await navigator.share({ title: 'TruffaLab', text: testo, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(testo + (url ? ' ' + url : '')); toast('Copiato. Incollalo in un messaggio.'); } catch { toast('Non riesco a copiare da qui.'); }

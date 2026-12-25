@@ -89,8 +89,8 @@ const Metro = window.Metro = (() => {
     if (!window.Punti || !Punti.COSE[app]) return; const ora = () => Punti.tutti(); let p = ora(), io = p.app[app], quando = 0;
     setInterval(() => {
       if (document.hidden) return; const n = ora(), x = n.app[app]; if (x.fatte < io.fatte) { p = n; io = x; return; } const nuove = x.fatte - io.fatte, soglia = app === 'MemoryLab' ? 100 : 1;
-      if (nuove < soglia || occupato()) return; const su = n.livello > p.livello, piu = x.daFatte - io.daFatte; p = n; io = x; if (nuove > 40 && app !== 'MemoryLab') return; /* copia ricaricata o account */
-      if (leggi().zitto || !su && Date.now() - quando < 45000) return; quando = Date.now(); festa(); frase('felice', su ? 'Livello ' + n.livello + '! Hai ' + n.totale.toLocaleString('it-IT') + ' punti in tutto.' : BRAVO[Math.random() * BRAVO.length | 0], piu ? '+' + piu + (piu === 1 ? ' punto' : ' punti') : '');
+      if (nuove < soglia || occupato()) return; const meta = Math.floor(n.totale / 3000) > Math.floor(p.totale / 3000), su = meta || n.livello > p.livello, piu = x.daFatte - io.daFatte; p = n; io = x; if (nuove > 40 && app !== 'MemoryLab') return; /* copia ricaricata o account */
+      if (leggi().zitto || !su && Date.now() - quando < 45000) return; quando = Date.now(); festa(); frase('felice', meta ? 'Hai ' + n.totale.toLocaleString('it-IT') + ' punti! Apri Suite Lab: la prossima app la decidi tu.' : su ? 'Livello ' + n.livello + '! Hai ' + n.totale.toLocaleString('it-IT') + ' punti in tutto.' : BRAVO[Math.random() * BRAVO.length | 0], piu ? '+' + piu + (piu === 1 ? ' punto' : ' punti') : '');
     }, 2500);
   }
   function bentornato(app) {
