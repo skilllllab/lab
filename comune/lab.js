@@ -51,7 +51,8 @@ function altro(metti) {
     el('div', { c: 'fila' }, bott('Scarica la copia', () => { scarica(APP.nome.toLowerCase() + '-' + oggi() + '.json', JSON.stringify({ app: APP.nome, dati: D })); toast('Copia scaricata.'); }, 'p')), el('label', { for: 'ric' }, 'Ricarica una copia'), f,
     el('div', { c: 'fila' }, bott('Ricomincia da zero', () => { if (!confirm('Cancello tutto quello che c\'è in ' + APP.nome + '? Non si recupera.' + (conto ? conto.anche() : ''))) return; D = APP.pulisci({}); salva(); vai(APP.viste[0][0]); }, 'testo'))),
     typeof Piu === 'object' ? Piu.riquadro(APP.nome, () => vai('altro')) : null,
-    el('p', { c: 'mut' }, APP.nome + ' fa parte della ', el('a', { href: '../index.html' }, 'suite Lab'), '.'));
+    el('p', { c: 'mut' }, APP.nome + ' fa parte della ', el('a', { href: '../index.html' }, 'suite Lab'), '.'),
+    el('details', { c: 'mut', id: 'legali' }, el('summary', { style: 'cursor:pointer;min-height:44px;display:flex;align-items:center' }, 'Note legali'), el('p', { style: 'margin-top:0' }, 'App realizzata da Antonio Muscarà, SkillllLab. © 2026, tutti i diritti riservati: si usa gratis, ma non si può copiare.')));
 }
 /* ripasso a intervalli crescenti: 1, 3, 7, 16, 35 giorni; se sbagli si riparte */
 const INTERVALLI = [1, 3, 7, 16, 35, 90];
