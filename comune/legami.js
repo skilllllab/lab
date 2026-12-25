@@ -42,7 +42,7 @@ const Legami = window.Legami = (() => {
   /* le app nuove entrano nei collegamenti solo quando sono finite */
   const IN_ARRIVO = ['BorsaLab', 'SpecchioLab', 'MeccanicoLab', 'SonnoLab', 'RicordiLab', 'LiberoLab', 'PercorsoLab'];
   const online = () => /(github\.io|skilllllab\.com)$/.test(location.hostname), cartella = n => n === 'O vinci o smetti' ? 'OVinciOSmetti' : n;
-  /* l'indirizzo da mandare è sempre quello pubblico; quello da aprire, sul computer di Antonio, è il file */
+  /* l'indirizzo da mandare è sempre quello pubblico; quello da aprire, provando sul computer, è il file */
   const pubblico = n => !n ? WEB + 'lab/' : FUORI[n] || WEB + 'lab/' + cartella(n) + '/';
   const apri = (n, qui) => online() || !qui || n === 'FocusLab' ? pubblico(n) : window.PROVA_CASSA ? new URL(pubblico(n)).pathname : new URL(PROPRIE[n] || '../' + n + '/index.html', qui).href;
   const testo = (n, punti) => n ? n + (n === 'O vinci o smetti' ? ', un\'app ' : ' è un\'app ') + COSA[n] + '. È gratis.' + (punti ? ' Io ho fatto ' + punti.toLocaleString('it-IT') + (punti === 1 ? ' punto' : ' punti') + ': mi superi?' : '') : 'Suite Lab: tante app per imparare, lavorare e stare bene. Sono gratis.' + (punti ? ' Io ho fatto ' + punti.toLocaleString('it-IT') + (punti === 1 ? ' punto' : ' punti') + ': mi superi?' : '');
