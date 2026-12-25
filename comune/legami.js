@@ -6,7 +6,7 @@ const Legami = window.Legami = (() => {
   /* da dove: [dove, perché] */
   const VERSO = {
     OggiLab: [['FocusLab', 'Metti le cose di oggi in ordine di orario'], ['RespiroLab', 'Due minuti di calma prima di cominciare']],
-    FocusLab: [['RespiroLab', 'Una pausa vera tra un lavoro e l\'altro'], ['OggiLab', 'Una cosa piccola da imparare oggi']],
+    FocusLab: [['RespiroLab', 'Una pausa vera tra un lavoro e l\'altro'], ['TastieraLab', 'Scrivi più veloce, dieci minuti al giorno']],
     LearnLab: [['TastieraLab', 'Ora impara a scrivere senza guardare i tasti'], ['CodiceLab', 'Il passo dopo: il tuo primo programma']],
     PhoneLab: [['LearnLab', 'Dopo il telefono, prova il computer'], ['EnglishLab', 'Capisci le parole inglesi che trovi in giro']],
     RouterLab: [['VideoLab', 'Usa i tuoi prompt per preparare un video'], ['CodiceLab', 'Capisci il codice che ti scrive l\'AI']],
@@ -23,9 +23,9 @@ const Legami = window.Legami = (() => {
     RipassoLab: [['MemoryLab', 'Impara trucchi veri per ricordare'], ['LibroLab', 'Studia sui libri, dieci minuti al giorno']],
     ViaggioLab: [['EnglishLab', 'Le frasi che servono in aeroporto e in albergo'], ['VideoLab', 'Racconta il viaggio in un video']],
     LibroLab: [['RipassoLab', 'Fai diventare schede le cose da ricordare'], ['MemoryLab', 'Ricorda quello che leggi']],
-    RespiroLab: [['ParlaLab', 'Adesso che sei calmo, prova a parlare'], ['OggiLab', 'Scegli una cosa piccola da fare oggi']],
+    RespiroLab: [['ParlaLab', 'Adesso che sei calmo, prova a parlare'], ['LibroLab', 'Resta tranquillo con qualche pagina']],
     CurriculumLab: [['ParlaLab', 'Preparati a rispondere al colloquio'], ['EnglishLab', 'Le frasi inglesi da usare al lavoro']],
-    SportLab: [['RespiroLab', 'Due minuti per tornare calmo dopo l\'allenamento'], ['OggiLab', 'Metti l\'allenamento tra le cose di oggi']],
+    SportLab: [['RespiroLab', 'Due minuti per tornare calmo dopo l\'allenamento'], ['FocusLab', 'Metti l\'allenamento tra le abitudini']],
     SoldiLab: [['BorsaLab', 'Hai messo via qualcosa? Capisci come funziona investire'], ['TruffaLab', 'Proteggi i soldi da chi ci prova']],
     BorsaLab: [['SoldiLab', 'Prima di tutto, sapere quanto ti resta'], ['TruffaLab', 'Riconosci i guadagni facili che non esistono']],
     TruffaLab: [['MemoryLab', 'Ricorda le password nuove con le immagini'], ['PhoneLab', 'Usa il telefono con più sicurezza']],

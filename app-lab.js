@@ -5,7 +5,6 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
    qui: file sul computer (relativo a questa cartella); online: indirizzo pubblico, solo se è già pubblicata; chiave: dati salvati, per dire «già iniziata» e per la copia unica (chiave2 se l'app ne ha due).
    Mai mettere qui le chiavi di RouterLab: fra i suoi dati c'è la chiave dell'AI, che non deve finire in una copia. */
 const APP_LAB = [
-  { n: 'OggiLab', i: 'oggi', t: 'Ti propone ogni giorno una cosa piccola da fare.', per: 'bene', tipo: 'gratis', chiave: 'oggilab.v1', chiave2: 'lab.diario.v1', qui: 'OggiLab/index.html' },
   { n: 'FocusLab', i: 'focus.png', t: 'Organizzi la giornata, le abitudini e il diario.', per: 'lavoro', tipo: 'gratis', online: 'https://skilllllab.github.io/focuslab/' },
   { n: 'LearnLab', i: 'computer', t: 'Impari a usare il computer, da zero ad avanzato.', per: 'imparare', tipo: 'gratis', online: 'https://skilllllab.github.io/learnlab/' },
   { n: 'PhoneLab', i: 'telefono', t: 'Impari a usare il telefono, un passo alla volta.', per: 'imparare', tipo: 'gratis', qui: '../App corso android ed apple/index.html', online: 'https://skilllllab.github.io/telefono-facile/' },
@@ -29,6 +28,7 @@ const APP_LAB = [
   { n: 'TruffaLab', i: 'truffa', t: 'Ti alleni a riconoscere le truffe prima che capitino davvero.', per: 'imparare', tipo: 'gratis', chiave: 'truffalab.v1', qui: 'TruffaLab/index.html' },
   { n: 'SoldiLab', i: 'soldi', t: 'Segni le spese e vedi fino a che giorno arrivi.', per: 'lavoro', tipo: 'gratis', chiave: 'soldilab.v1', qui: 'SoldiLab/index.html' },
   { n: 'SportLab', i: 'sport', t: 'Guardi la figura e fai uguale, in casa e senza attrezzi.', per: 'bene', tipo: 'gratis', chiave: 'sportlab.v1', qui: 'SportLab/index.html' },
+  { n: 'OggiLab', i: 'oggi', t: 'Ti propone ogni giorno una cosa piccola da fare.', per: 'bene', tipo: 'gratis', chiave: 'oggilab.v1', chiave2: 'lab.diario.v1', qui: 'OggiLab/index.html' },
   { n: 'O vinci o smetti', i: 'vinci', t: 'Vedi quanto ti costa davvero il gioco d\'azzardo.', per: 'bene', tipo: 'gratis', chiave: 'contochiaro-aperto', chiave2: 'contochiaro', qui: '../O vinci o smetti/index.html', online: 'OVinciOSmetti/' },
   { n: 'Assistente WhatsApp', i: 'chat', t: 'Risponde ai clienti e prende gli appuntamenti.', per: 'lavoro', tipo: 'mese' }];
 /* gratis o a pagamento: decide «Cassa Lab», che scrive comune/prezzi.js */

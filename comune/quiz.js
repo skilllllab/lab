@@ -8,7 +8,7 @@ const Quiz = (() => {
     ['Cosa ti fa perdere più tempo?', [
       ['Il telefono: non so dove toccare', 'ti perdi con il telefono', { PhoneLab: 5, TruffaLab: 1 }],
       ['Il computer: ci metto una vita', 'il computer ti fa perdere tempo', { LearnLab: 5, TastieraLab: 2 }],
-      ['Le giornate: arrivo a sera e non ho finito', 'vuoi finire quello che inizi', { FocusLab: 5, OggiLab: 2 }],
+      ['Le giornate: arrivo a sera e non ho finito', 'vuoi finire quello che inizi', { FocusLab: 6 }],
       ['I clienti: preventivi, messaggi, pagamenti', 'lavori con i clienti', { PreventivoLab: 5, SoldiLab: 1 }],
       ['Niente di particolare', '', {}]]],
     ['Cosa ti piacerebbe saper fare?', [
@@ -18,20 +18,20 @@ const Quiz = (() => {
     ['Cosa ti aspetta nelle prossime settimane?', [
       ['Un viaggio', 'hai un viaggio in arrivo', { ViaggioLab: 5, EnglishLab: 2 }], ['Un esame o qualcosa da studiare', 'hai da studiare', { RipassoLab: 5, MemoryLab: 2, FocusLab: 1 }],
       ['Cercare lavoro', 'cerchi lavoro', { CurriculumLab: 5, ParlaLab: 2, EnglishLab: 1 }], ['Far quadrare i conti', 'vuoi far quadrare i conti', { SoldiLab: 5, 'O vinci o smetti': 1 }],
-      ['Pubblicare dei video', 'vuoi pubblicare dei video', { VideoLab: 5, CreatorLab: 4 }], ['Le solite cose', '', { OggiLab: 1 }]]],
+      ['Pubblicare dei video', 'vuoi pubblicare dei video', { VideoLab: 5, CreatorLab: 4 }], ['Le solite cose', '', { FocusLab: 1 }]]],
     ['Cosa ti farebbe stare meglio?', [
-      ['Muovermi un po\'', 'vuoi muoverti di più', { SportLab: 5, OggiLab: 1 }], ['Rallentare e respirare', 'vuoi rallentare', { RespiroLab: 5, LibroLab: 1 }],
+      ['Muovermi un po\'', 'vuoi muoverti di più', { SportLab: 5 }], ['Rallentare e respirare', 'vuoi rallentare', { RespiroLab: 5, LibroLab: 1 }],
       ['Leggere di più', 'vuoi leggere di più', { LibroLab: 5, NotizieLab: 1 }], ['Smettere di buttare soldi nel gioco', 'vuoi capire quanto ti costa il gioco', { 'O vinci o smetti': 6, SoldiLab: 2 }],
       ['Non cascare nelle truffe', 'non vuoi cascare nelle truffe', { TruffaLab: 5, PhoneLab: 1 }], ['Creare qualcosa di mio', 'vuoi creare qualcosa di tuo', { RimaLab: 4, VideoLab: 2, PianoLab: 1 }]]],
     ['Quanto tempo hai al giorno?', [
-      ['Due minuti', 'hai due minuti al giorno', { OggiLab: 2, RespiroLab: 2, NotizieLab: 1 }], ['Dieci minuti', 'hai dieci minuti al giorno', { RipassoLab: 1, SportLab: 1, TastieraLab: 1, EnglishLab: 1, LibroLab: 1 }],
+      ['Due minuti', 'hai due minuti al giorno', { RespiroLab: 2, NotizieLab: 2 }], ['Dieci minuti', 'hai dieci minuti al giorno', { RipassoLab: 1, SportLab: 1, TastieraLab: 1, EnglishLab: 1, LibroLab: 1 }],
       ['Mezz\'ora o più', 'hai tempo per imparare con calma', { PianoLab: 1, CodiceLab: 1, LearnLab: 1, CreatorLab: 1, MemoryLab: 1 }]]]];
   const n = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
   const B = (t, f, c) => { const b = n('button', c, t); b.type = 'button'; b.onclick = f; return b; };
   function ultime() { try { const d = JSON.parse(localStorage.getItem(K)); return Array.isArray(d?.app) ? d.app.filter(x => typeof x === 'string').slice(0, 3) : []; } catch { return []; } }
   function calcola(r, esiste) {
     const p = {}, perche = {}; r.forEach((i, q) => { const x = D[q][1][i]; if (!x) return; for (const a in x[2]) if (esiste(a)) { p[a] = (p[a] || 0) + x[2][a]; if (x[1]) (perche[a] ||= []).push([x[2][a], x[1]]); } });
-    const l = Object.keys(p).sort((a, b) => p[b] - p[a]); for (const a of ['OggiLab', 'FocusLab', 'NotizieLab']) if (l.length < 3 && !l.includes(a) && esiste(a)) l.push(a);
+    const l = Object.keys(p).sort((a, b) => p[b] - p[a]); for (const a of ['FocusLab', 'NotizieLab', 'RespiroLab']) if (l.length < 3 && !l.includes(a) && esiste(a)) l.push(a);
     return l.slice(0, 3).map(a => ({ a, perche: (perche[a] || []).sort((x, y) => y[0] - x[0]).slice(0, 2).map(x => x[1]) }));
   }
   const CSS = `#quiz{width:min(640px,calc(100vw - 20px));padding:0;text-align:left;overflow:auto}#quiz .su{background:#2fc0b0;color:#07211f;padding:18px 22px 22px}#quiz .passi{display:flex;gap:6px;margin:0 0 16px;padding-right:58px}#quiz .passi i{flex:1;height:8px;border-radius:4px;background:rgba(7,33,31,.25)}#quiz .passi i.ok{background:#07211f}#quiz h2{font-size:clamp(1.6rem,7vw,2.4rem);line-height:1.02;margin:0;outline:0}#quiz .x{position:absolute;right:12px;top:8px;width:48px;height:48px;border:0;background:none;color:#07211f;font:700 1.9rem/1 var(--tit);cursor:pointer}
