@@ -69,7 +69,7 @@ const Info = window.Info = (() => {
   function stile() {
     if (document.getElementById('info-css')) return; const s = E('style', { id: 'info-css' }), F = 'system-ui,"Segoe UI",sans-serif', CARTA = ':is(#info-fin,#info-coda,#info-piede)';
     s.textContent = `
-#alla-suite{display:flex;align-items:center;gap:8px;grid-column:1/-1;box-sizing:border-box;width:100%;min-height:44px;margin:0;padding:0 16px;background:#1d1a16;color:#fffdf7;font:400 15px/1.2 ${F};text-decoration:none;letter-spacing:0;position:relative;z-index:1}#alla-suite::before{content:"";flex:none;width:9px;height:9px;margin-left:3px;border:solid #f2b01e;border-width:0 0 3px 3px;transform:rotate(45deg)}#alla-suite b{font-weight:700}#alla-suite:hover b{text-decoration:underline}#alla-suite:focus-visible{outline:3px solid #f2b01e;outline-offset:-3px}
+#alla-suite{position:relative;flex:none;display:inline-block;box-sizing:border-box;width:44px;height:44px;min-width:0;min-height:0;margin:0 0 0 -7px;padding:0;border:0;background:none;box-shadow:none;vertical-align:middle;text-decoration:none;z-index:40}#alla-suite span{position:absolute;left:6px;top:6px;display:flex;align-items:center;box-sizing:border-box;width:32px;height:32px;margin:0;padding:0;overflow:hidden;border-radius:16px;background:#2fc0b0;color:#07211f;box-shadow:0 0 0 1px #07211f30;font:700 15px/32px system-ui,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;transition:width .24s cubic-bezier(.3,1.3,.5,1)}#alla-suite span::before{content:"";flex:none;width:9px;height:9px;margin:0 10px 0 13px;box-sizing:border-box;border:solid #07211f;border-width:0 0 3px 3px;transform:rotate(45deg)}#alla-suite.apre span,#alla-suite:focus-visible span{width:114px;box-shadow:0 3px 12px #0005}#alla-suite:focus-visible{outline:0}#alla-suite:focus-visible span{outline:3px solid #f2b01e;outline-offset:2px}@media(hover:hover){#alla-suite:hover span{width:114px;box-shadow:0 3px 12px #0005}}@media(prefers-reduced-motion:reduce){#alla-suite span{transition:none}}header.marchio>a{vertical-align:middle}#alla-suite.sola{position:absolute;left:8px;top:8px;margin:0}header #indietro:not([style*=hidden])+#alla-suite{display:none}header #indietro+#alla-suite{position:absolute;margin:0;left:max(8px,calc(50% - 15rem + 8px))}
 ${CARTA}{--f:#fff;--t:#17191c;--m:#565b63;--r:#dfddd6;--g:#f4f2ec;color-scheme:light;background:var(--f);color:var(--t);font:17px/1.5 ${F};text-align:left;letter-spacing:0;text-transform:none;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:is(#info-fin,#info-coda){--f:#1a1d23;--t:#f3f1ea;--m:#b4b8c0;--r:#3a3f4a;--g:#272b34;color-scheme:dark}}
 #info-fin{border:0;padding:0;margin:auto;width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;border-radius:18px;box-shadow:0 20px 60px #0008;position:fixed;inset:0;height:fit-content;z-index:9997;outline:0}#info-fin::backdrop{background:#0009}
@@ -137,13 +137,27 @@ ${CARTA} a.v{display:flex;align-items:center;gap:13px;box-sizing:border-box;min-
   function tasto(app) { stile(); const b = E('button', { type: 'button', id: 'info-tasto', class: visti().includes(app) ? null : 'nuovo', 'aria-label': 'Info: come usare ' + app + ' al meglio', title: 'Info e consigli', onclick: () => apri(app) }); b.innerHTML = segno; return b; }
   /* nelle app della suite, in fondo alla prima schermata: le app collegate e il pulsante per mandarla */
   async function coda(app, prima) {
-    stile(); await arrivano; const s = E('section', { id: 'info-coda', 'aria-label': 'Altre app' }, seguito(app, 'Continua con'), B('Manda ' + app + ' a un amico', () => condividi(app))), vedi = () => { s.hidden = !prima(); };
+    stile(); presentaFreccia(); await arrivano; const s = E('section', { id: 'info-coda', 'aria-label': 'Altre app' }, seguito(app, 'Continua con'), B('Manda ' + app + ' a un amico', () => condividi(app))), vedi = () => { s.hidden = !prima(); };
     document.getElementById('m').after(s); vedi(); if (window.Metro) Metro.avvia(app); new MutationObserver(vedi).observe(document.getElementById('m'), { childList: true });
   }
-  /* in cima alle app con una pagina propria: si torna alla vetrina. Nelle app della suite la mette lab.js */
-  function ritorno() { if (document.getElementById('alla-suite')) return; document.body.prepend(E('a', { id: 'alla-suite', href: '/lab/' }, E('b', {}, 'Suite Lab'), 'tutte le app')); }
+  /* la freccetta per tornare a Suite Lab, accanto al nome dell'app. Nelle app della suite la mette lab.js */
+  const TESTE = { VideoLab: '#testa', PreventivoLab: 'header.marchio', MemoryLab: '#testata', LearnLab: '.topbar', RouterLab: 'header .gap-3 > .gap-3, header .items-center' };
+  function ritorno(app) {
+    if (document.getElementById('alla-suite')) return; const a = E('a', { id: 'alla-suite', href: '/lab/', 'aria-label': 'Torna a Suite Lab' }, E('span', { 'aria-hidden': 'true' }, 'Suite Lab')), dove = TESTE[app] && document.querySelector(TESTE[app]);
+    if (app === 'PhoneLab' && document.getElementById('indietro')) document.getElementById('indietro').after(a); else if (dove) dove.prepend(a); else { a.classList.add('sola'); document.body.prepend(a); }
+  }
+  /* col dito: si apre, si legge «Suite Lab» e si torna. Le prime tre volte si apre da sola, così si capisce a cosa serve */
+  addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('#alla-suite'); if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.defaultPrevented) return; const s = a.firstElementChild; if (s.offsetWidth > 100) return;
+    e.preventDefault(); a.classList.add('apre'); setTimeout(() => { location.href = a.href; }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 480);
+  });
+  addEventListener('pageshow', e => { const a = document.getElementById('alla-suite'); if (a && e.persisted) a.classList.remove('apre'); });
+  function presentaFreccia() {
+    const K = 'lab.freccia.v1', a = document.getElementById('alla-suite'); if (!a) return; let n = 3; try { n = +localStorage.getItem(K) || 0; if (n < 3) localStorage.setItem(K, String(n + 1)); } catch { } if (n > 2) return;
+    setTimeout(() => { a.classList.add('apre'); setTimeout(() => a.classList.remove('apre'), 2600); }, 700);
+  }
   /* app con una pagina propria: una striscia in fondo */
-  function piede(app) { stile(); if (document.getElementById('info-piede')) return; ritorno(); document.body.append(E('section', { id: 'info-piede', 'aria-label': 'Info' }, E('div', { class: 'az' }, riquadro('consigli', 'Consigli per usarla', () => apri(app)), riquadro('manda', 'Mandala a un amico', () => condividi(app)), riquadro('scrivi', 'Scrivi a SkillllLab', () => scrivi(app))))); arrivano.then(() => { const p = document.getElementById('info-piede'); p.prepend(...seguito(app, 'Continua con')); if (window.Metro) Metro.avvia(app); }); }
+  function piede(app) { stile(); if (document.getElementById('info-piede')) return; ritorno(app); presentaFreccia(); document.body.append(E('section', { id: 'info-piede', 'aria-label': 'Info' }, E('div', { class: 'az' }, riquadro('consigli', 'Consigli per usarla', () => apri(app)), riquadro('manda', 'Mandala a un amico', () => condividi(app)), riquadro('scrivi', 'Scrivi a SkillllLab', () => scrivi(app))))); arrivano.then(() => { const p = document.getElementById('info-piede'); p.prepend(...seguito(app, 'Continua con')); if (window.Metro) Metro.avvia(app); }); }
   return { apri, scrivi, installa, condividi, menuApp, tasto, coda, piede, arrivano, T };
 })();
 (d => { if (!d || !d.app) return; const via = () => { Info.piede(d.app); if (typeof Diario === 'object') Diario.segui(d.app); }; document.body ? via() : addEventListener('DOMContentLoaded', via); })(document.currentScript && document.currentScript.dataset);
