@@ -44,6 +44,7 @@ function disegna() {
 }
 function altro(metti) {
   metti(el('h1', {}, 'Altro')); if (APP.altro) APP.altro(metti);
+  if (typeof Parla === 'object') for (const v of typeof APP.voce === 'function' ? APP.voce() : APP.voce || [[]]) metti(Parla.riquadro(...v));
   const f = el('input', { type: 'file', id: 'ric', accept: '.json,application/json', onchange: async e => { const x = e.target.files[0]; e.target.value = ''; if (!x) return; try { const j = JSON.parse(await x.text()); if (j.app !== APP.nome) throw 0; const n = APP.pulisci(j.dati); if (!confirm('Sostituisco i dati che ci sono adesso con quelli della copia?')) return; const p = D; D = n; if (!salva()) { D = p; return; } APP.rotti = false; toast('Copia ricaricata.'); vai(APP.viste[0][0]); } catch { toast('Questo file non è una copia di ' + APP.nome + ': non ho cambiato niente.'); } } });
   const conto = typeof ContoLab === 'object' ? ContoLab : null, online = conto && conto.dentro();
   metti(conto && conto.riquadro(), el('div', { c: 'foglio' }, el('h2', { style: 'margin-top:0' }, online ? 'Copia sul dispositivo' : 'I tuoi dati'), el('p', {}, online ? 'I dati sono qui e nel tuo account. Una copia in un file ti serve se un giorno perdi la password.' : 'Restano in questo browser e non vengono mandati a nessuno. Se cancelli i dati di navigazione li perdi, quindi ogni tanto scarica una copia.'),

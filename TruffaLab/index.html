@@ -42,7 +42,7 @@ li{margin-bottom:7px}ul,ol{padding-left:1.3em}
 .scegli label{display:flex;gap:12px;align-items:center;min-height:52px;margin:0;font-weight:400;border-bottom:1px solid var(--riga)}
 .qr{max-width:260px;margin:10px auto;background:#fff;padding:10px}.qr svg{width:100%;height:auto;display:block}
 @media print{@page{margin:14mm}body{background:#fff!important;color:#000!important}body>*:not(main),#m>*:not(.regole){display:none!important}main{padding:0}.regole{border-color:#000;background:#fff;color:#000;animation:none!important}.regole li{font-size:17pt}.scrivi{border-color:#000}}
-</style></head><body><script src="../comune/prezzi.js"></script><script src="../comune/piu.js"></script><script src="../comune/conto.js"></script><script src="../comune/conto-lab.js"></script><script src="../comune/lab.js"></script><script>
+</style></head><body><script src="../comune/parla.js"></script><script src="../comune/prezzi.js"></script><script src="../comune/piu.js"></script><script src="../comune/conto.js"></script><script src="../comune/conto-lab.js"></script><script src="../comune/lab.js"></script><script>
 'use strict';
 const CONTROLLO = '25/12/2026';
 /* ---------- disegni ---------- */
@@ -219,9 +219,9 @@ const COMUNI = ['password', 'qwerty', '123456', 'ciao', 'amore', 'juventus', 'na
 /* ---------- suoni e voce ---------- */
 function nota(f, quando, dura, forte = .18) { const c = audio(), t = c.currentTime + quando, o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(forte, t + .02); g.gain.setValueAtTime(forte, t + dura - .03); g.gain.linearRampToValueAtTime(0, t + dura); o.connect(g).connect(c.destination); o.start(t); o.stop(t + dura); return o; }
 let suoni = [];
-const zitto = () => { suoni.splice(0).forEach(o => { try { o.stop(); } catch { } }); try { speechSynthesis.cancel(); } catch { } };
+const zitto = () => { suoni.splice(0).forEach(o => { try { o.stop(); } catch { } }); Parla.zitta(); };
 function suona(chiamata) { if (!D.suono) return; try { if (chiamata) for (let k = 0; k < 3; k++) for (let i = 0; i < 8; i++) suoni.push(nota(i % 2 ? 620 : 780, k * 1.8 + i * .11, .1)); else suoni.push(nota(880, 0, .12), nota(1320, .15, .18)); } catch { } }
-function parla(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'it-IT'; u.rate = .92; const v = speechSynthesis.getVoices().find(x => /^it/i.test(x.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch { toast('Qui la voce non c\'è: leggi le parole sullo schermo.'); } }
+async function parla(t) { if (await Parla.di(t) === false) toast('Qui la voce non c\'è: leggi le parole sullo schermo.'); }
 /* ---------- pezzi comuni ---------- */
 const lista = (a, t = 'ul') => el(t, {}, a.map(x => el('li', {}, x)));
 const finta = () => el('p', { c: 'finta' }, 'È tutto finto, è una prova');

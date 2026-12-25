@@ -51,7 +51,7 @@ details{background:var(--foglio);border-radius:var(--r);padding:4px 18px;margin:
 .mazzo{border-left:0;border-top:14px solid var(--c);align-content:flex-start}.mazzo div{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:start}.mazzo div p{grid-column:1}.mazzo .quante{grid-column:2;grid-row:1/3;text-align:center;font:700 2.4rem/1 var(--tit)}.mazzo .quante small{display:block;font:400 .85rem system-ui,sans-serif;color:var(--mut)}.mazzo button{flex:1}
 .carta p:first-child{font-size:1.15rem}
 main:has(#ric)>h1{grid-column:1/-1}@media(min-width:760px){main:has(#ric){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-content:start;align-items:start}main:has(#ric)>p.mut,main:has(#ric)>[role=alert]{grid-column:1/-1}}
-</style></head><body><script src="../comune/prezzi.js"></script><script src="../comune/piu.js"></script><script src="../comune/conto.js"></script><script src="../comune/conto-lab.js"></script><script src="../comune/lab.js"></script><script>
+</style></head><body><script src="../comune/parla.js"></script><script src="../comune/prezzi.js"></script><script src="../comune/piu.js"></script><script src="../comune/conto.js"></script><script src="../comune/conto-lab.js"></script><script src="../comune/lab.js"></script><script>
 'use strict';
 const PARTENZA = [
   { id: 'capitali', n: 'Capitali d\'Europa', c: 'Francia:Parigi|Spagna:Madrid|Portogallo:Lisbona|Germania:Berlino|Austria:Vienna|Belgio:Bruxelles|Paesi Bassi:Amsterdam|Regno Unito:Londra|Irlanda:Dublino|Danimarca:Copenaghen|Norvegia:Oslo|Svezia:Stoccolma|Finlandia:Helsinki|Polonia:Varsavia|Repubblica Ceca:Praga|Ungheria:Budapest|Grecia:Atene|Romania:Bucarest|Bulgaria:Sofia|Croazia:Zagabria'.split('|').map(x => x.split(':')).map(([p, c]) => ['Capitale: ' + p, c]) },
@@ -86,10 +86,9 @@ function altreRisposte(c, di) {
 /* voce del dispositivo: finisce anche se il browser non avvisa */
 const Voce = {
   c: 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function', SR: window.SpeechRecognition || window.webkitSpeechRecognition,
-  zitta() { if (this.c) speechSynthesis.cancel(); },
-  di(t, l) { return new Promise(ok => { if (!this.c) return ok(); this.zitta(); const u = new SpeechSynthesisUtterance(t.replace(/_{3,}/g, ', puntini, ').slice(0, 700)), sigla = LINGUE[l || 'it'][1], v = speechSynthesis.getVoices(); u.lang = sigla; u.voice = v.find(x => x.lang.replace('_', '-') === sigla) || v.find(x => x.lang.slice(0, 2) === sigla.slice(0, 2)) || null; u.rate = .95; const x = setTimeout(ok, v.length ? 4000 + t.length * 110 : 900); u.onend = u.onerror = () => { clearTimeout(x); ok(); }; this.u = u; speechSynthesis.speak(u); }); }
+  zitta() { Parla.zitta(); },
+  di(t, l) { return Parla.di(t.replace(/_{3,}/g, ', puntini, ').slice(0, 700), { lingua: LINGUE[l || 'it'][1], privata: true }).then(x => { if (x === false) toast('Per sentire questa lingua scegli una voce in «Altro».'); }); } // le schede le scrive chi usa l'app
 };
-if (Voce.c) speechSynthesis.getVoices(); // alcune le caricano dopo
 function sceltaModo() {
   const g = el('div', { c: 'modi', role: 'group', 'aria-label': 'Come vuoi ripassare' }); MODI.forEach(([k, n, t], i) => g.append(bott([n, el('small', {}, t)], () => { D.modo = k; salva(); [...g.children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === i))); }, '', { 'aria-pressed': String(D.modo === k), style: '--c:' + COL[i] }))); return g;
 }
@@ -183,7 +182,7 @@ function vSessione(metti, arg) {
       s.onend = () => { if (ascolto === s) { ascolto = null; if (!sentito) dice.textContent = 'Non ho sentito niente. Riprova, oppure rispondi a mente.'; } }; try { s.start(); } catch { ascolto = null; }
     }));
     const attesa = el('select', { id: 'attesa', onchange: e => { D.pausa = e.target.value; salva(); } }, PAUSE.map(p => el('option', { value: p, selected: D.pausa === p }, p + ' secondi')));
-    sotto.replaceChildren(el('div', { c: 'parlata' }, volto, dice), fila, el('div', { style: 'max-width:260px' }, el('label', { for: 'attesa', c: 'bianco' }, 'Quanto aspetto prima di rispondere'), attesa), el('p', { c: 'mut bianco', style: 'margin-top:12px' }, (Voce.c ? '' : 'Questo browser non sa leggere ad alta voce, quindi leggi tu. ') + (Voce.SR ? 'Il microfono si accende solo se premi il suo pulsante. In quel caso la voce la trascrive il browser, che può mandarla al suo servizio su internet.' : '')));
+    sotto.replaceChildren(el('div', { c: 'parlata' }, volto, dice), fila, el('div', { c: 'fila' }, bott('Cambia voce', () => vai('altro'), 'testo')), el('div', { style: 'max-width:260px' }, el('label', { for: 'attesa', c: 'bianco' }, 'Quanto aspetto prima di rispondere'), attesa), el('p', { c: 'mut bianco', style: 'margin-top:12px' }, (Voce.c ? '' : 'Questo browser non sa leggere ad alta voce, quindi leggi tu. ') + (Voce.SR ? 'Il microfono si accende solo se premi il suo pulsante. In quel caso la voce la trascrive il browser, che può mandarla al suo servizio su internet.' : '')));
     await Voce.di(d, ld); if (!vivo() || aperta) return; let n = +D.pausa; const conta = () => { dice.textContent = 'Rispondi ad alta voce o a mente. Tra ' + n + (n === 1 ? ' secondo' : ' secondi') + ' ti dico la risposta.'; }; if (ascolto) return; conta();
     clearInterval(orol); orol = setInterval(() => { if (!vivo() || aperta || ascolto) return clearInterval(orol); if (--n > 0) return conta(); dilla(); }, 1000);
   }
@@ -380,5 +379,6 @@ function vSpiega(metti) {
       el('p', { c: 'mut' }, 'Preferisci parlare? Usa il microfono della tastiera del telefono, o i tasti Windows + H sul computer.'),
       el('div', { c: 'fila' }, bott('Controlla', controlla, 'p'), bott('Ricomincia', () => { if (t.value && !confirm('Cancello la spiegazione?')) return; D.spiega = { tema: '', t: '' }; salva(); vai('spiega'); }, 'testo'))), out);
 }
-lab({ nome: 'RipassoLab', chiave: 'ripassolab.v1', pulisci, viste: [['oggi', 'Oggi', vOggi], ['mazzi', 'Mazzi', vMazzi], ['appunti', 'Appunti', vAppunti], ['spiega', 'Spiega', vSpiega], ['mazzo', '', vMazzo], ['sessione', '', vSessione]] });
+const PROVE = { it: 'Ciao! Ti leggo io le domande.', en: 'Hello! Let me read the questions.', fr: 'Bonjour ! Je lis les questions.', es: '¡Hola! Yo leo las preguntas.', de: 'Hallo! Ich lese die Fragen vor.' };
+lab({ nome: 'RipassoLab', voce: () => [...new Set(['it', ...D.mazzi.flatMap(m => [m.ld, m.lr])])].filter(l => LINGUE[l]).map(l => [LINGUE[l][1], PROVE[l], true]), chiave: 'ripassolab.v1', pulisci, viste: [['oggi', 'Oggi', vOggi], ['mazzi', 'Mazzi', vMazzi], ['appunti', 'Appunti', vAppunti], ['spiega', 'Spiega', vSpiega], ['mazzo', '', vMazzo], ['sessione', '', vSessione]] });
 </script></body></html>
