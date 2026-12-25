@@ -463,7 +463,7 @@
       h('details', {}, h('summary', {}, 'I tuoi dati'), h('p', {}, (online ? 'Quello che scrivi è in questo browser e, cifrato, nel tuo account. Qui non è protetto' : 'Quello che scrivi resta in questo browser e non viene mandato a nessuno. Non è protetto') + ' da una password: chi usa lo stesso computer può vederlo.')),
       h('details', {}, h('summary', {}, 'Ricomincia da capo'), h('p', {}, 'Cancella punti, stelle, lezioni e ripasso da questo browser.'), azioni(secondo('Cancella tutto…', () =>
         mostra(box, 'Cancellare tutti i progressi?', h('p.guida', {}, 'Non si può tornare indietro, a meno di avere una copia di sicurezza.' + (window.ContoLab ? ContoLab.anche() : '')), azioni(primo('No, tienili', () => altro()), secondo('Scarica prima una copia', scarica), h('button.testo.pericolo', { type: 'button', onclick: () => { S = Dati.pulisci({}); salva(); vai('percorso'); } }, 'Sì, cancella tutto')))))),
-      h('p.piccolo.firma', {}, 'Tecniche di memoria, terza versione. Di Antonio.'));
+      h('p.piccolo.firma', {}, 'Tecniche di memoria, terza versione. Di SkillllLab.'));
     if (messaggio) { esito.className = 'esito bene'; esito.scrollIntoView({ block: 'center' }); }
   }
 

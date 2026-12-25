@@ -58,7 +58,7 @@ const ripassa = (s, ok) => ok ? { g: Math.min(s.g + 1, INTERVALLI.length), quand
 function lab(o) {
   APP = o; const t = localStorage.getItem(o.chiave);
   try { D = o.pulisci(t === null ? {} : JSON.parse(t) || {}); } catch { try { localStorage.setItem(o.chiave + '-rovinati', t); } catch { } o.rotti = true; D = o.pulisci({}); }
-  document.body.prepend(el('a', { c: 'salta', href: '#m', onclick: e => { e.preventDefault(); $('m').focus(); } }, 'Vai al contenuto'), el('header', { id: 'testa' }, el('button', { id: 'marchio', type: 'button', onclick: () => vai(o.viste[0][0]) }, o.nome), el('nav', { id: 'nav', 'aria-label': 'Sezioni' })), el('main', { id: 'm', tabindex: '-1' }), el('div', { id: 'toast', role: 'status', hidden: true }));
+  document.body.prepend(el('a', { c: 'salta', href: '#m', onclick: e => { e.preventDefault(); $('m').focus(); } }, 'Vai al contenuto'), el('a', { id: 'alla-suite', href: '../index.html' }, el('b', {}, 'Suite Lab'), 'tutte le app'), el('header', { id: 'testa' }, el('button', { id: 'marchio', type: 'button', onclick: () => vai(o.viste[0][0]) }, o.nome), el('nav', { id: 'nav', 'aria-label': 'Sezioni' })), el('main', { id: 'm', tabindex: '-1' }), el('div', { id: 'toast', role: 'status', hidden: true }));
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('../service-worker.js').catch(() => { });
   segnaPasso = tornaIndietro(() => vistaOra, v => { try { mostraVista(...(v || [o.viste[0][0]])); } catch { mostraVista(o.viste[0][0]); } });
   vistaOra = [o.viste[0][0]]; disegna();
