@@ -80,7 +80,7 @@ const ContoLab = window.ContoLab = (() => {
       if (localStorage.getItem(k) !== testo) continue; // l'app ha salvato intanto: rifaccio il conto
       if (cambia) { if (vuoto(u)) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(rimetti(JSON.parse(JSON.stringify(u)), mio))); }
       localStorage.setItem(KB + k, JSON.stringify({ di: chi, b: impronte(u) }));
-      visto[k] = localStorage.getItem(k); if (k === FACCIA) { if (cambia) aggiornaFaccia(); return false; } return cambia && (k !== DIARIO || nome === 'OggiLab');
+      visto[k] = localStorage.getItem(k); if (k === FACCIA) { if (cambia) aggiornaFaccia(); return false; } return cambia && k !== DIARIO;
     }
     throw Object.assign(new Error('Un altro dispositivo sta salvando adesso: riprovo dopo.'), { codice: 'server' });
   }

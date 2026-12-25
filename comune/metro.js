@@ -5,7 +5,6 @@ const Metro = window.Metro = (() => {
   const K = 'lab.metro.v1', calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* per ogni app: cosa ci guadagni, tre righe */
   const VANTAGGI = {
-    OggiLab: ['Impari una cosa ogni giorno in pochi minuti', 'Non devi scegliere tu da dove partire', 'Se salti un giorno non perdi niente'],
     FocusLab: ['La giornata tutta in una pagina', 'Sai sempre cosa viene dopo', 'Meno cose da tenere a mente'],
     LearnLab: ['Usi il computer senza chiedere aiuto ogni volta', 'Provi tutto qui dentro, senza rischi', 'Riconosci le email che vogliono fregarti'],
     PhoneLab: ['Chiami, scrivi e mandi foto da solo', 'Qui puoi sbagliare, non si rompe niente', 'Riconosci i messaggi truffa'],

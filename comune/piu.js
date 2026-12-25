@@ -59,7 +59,7 @@ const Piu = (() => {
   const tuttoGratis = () => !accesa() && !P.chiave && !P.offri && Object.values(P.app || {}).every(a => a.tipo === 'gratis');
   function riquadro(n, dopo) {
     if (tuttoGratis()) return null; // nessuna app si paga: niente riquadro
-    stile(); const r = E('section', 'piu'), x = mia(n), cosa = E('ul', '', '', ...['Tutte le app della suite, senza limiti', 'Quattro obiettivi al giorno in OggiLab', 'Dodici settimane di progressi', 'L\'attestato da stampare'].map(t => E('li', '', t)));
+    stile(); const r = E('section', 'piu'), x = mia(n), cosa = E('ul', '', '', ...['Tutte le app della suite, senza limiti', 'Dodici settimane di progressi', 'L\'attestato da stampare'].map(t => E('li', '', t)));
     if (x) r.append(E('h2', '', x.cosa === 'SUITE' ? 'Hai tutte le app' : n + ' è tua'), E('p', '', (x.per ? 'Buono di ' + x.per + ', vale ' : 'Vale ') + (x.fino === 'sempre' ? 'per sempre.' : 'fino al ' + dataIt(x.fino) + '.')));
     else if (!accesa()) r.append(E('h2', '', 'Lab Più'), E('p', '', 'Durante la prova è gratis per tutti. Comprende:'), cosa, ...(P.chiave ? [campoCodice(n, () => dopo && dopo())] : []));
     else r.append(E('h2', '', 'Lab Più'), cosa, ...comeSblocco(n, () => dopo && dopo()));
@@ -81,7 +81,7 @@ const Piu = (() => {
   }
   return { stile, invito, scontoDi, leggi, attiva, regalo: () => regalo, mia: n => !!mia(n), pronto, aperto, riquadro, cancello, tipo, accesa, prezzi: P };
 })();
-/* Diario comune: quanti minuti al giorno in ogni app. Resta nel browser, serve a OggiLab. */
+/* Diario comune: quanti minuti al giorno in ogni app. Resta nel browser, serve ai punti. */
 const Diario = {
   K: 'lab.diario.v1',
   tutto() { try { const x = JSON.parse(localStorage.getItem(this.K)) || {}, o = {}; for (const g of Object.keys(x).filter(g => /^\d{4}-\d\d-\d\d$/.test(g)).sort().slice(-400)) { o[g] = {}; for (const [a, m] of Object.entries(x[g] || {})) if (typeof m === 'number' && m > 0 && m < 1500 && a.length < 30) o[g][a] = m; } return o; } catch { return {}; } },

@@ -27,9 +27,10 @@ const Punti = window.Punti = (() => {
     NotizieLab: ['notizielab.v1', 'notizia letta', 'notizie lette', 1, d => Math.min(400, L(d.lette).length)],
     TruffaLab: ['truffalab.v1', 'prova superata', 'prove superate', 4, d => Object.keys(O(d.scene)).length + Object.keys(O(d.vf)).length],
     SoldiLab: ['soldilab.v1', 'spesa segnata', 'spese segnate', 1, d => Math.min(500, L(d.mov).filter(x => !O(x).fissa).length)],
-    SportLab: ['sportlab.v1', 'allenamento finito', 'allenamenti finiti', 15, d => L(d.v).length],
-    OggiLab: ['oggilab.v1', 'giorno con una cosa fatta', 'giorni con una cosa fatta', 10, d => V(d.giorni).filter(g => L(O(g).f).length || O(g).t).length]
+    SportLab: ['sportlab.v1', 'allenamento finito', 'allenamenti finiti', 15, d => L(d.v).length]
   };
+  /* app tolte dalla suite: i punti già fatti restano nel totale */
+  const TOLTE = [['oggilab.v1', 10, d => V(d.giorni).filter(g => L(O(g).f).length || O(g).t).length]];
   const leggi = k => { try { return O(JSON.parse(localStorage.getItem(k))); } catch { return {}; } };
   function tutti() {
     const diario = leggi('lab.diario.v1'), app = {}; let totale = 0;
@@ -37,6 +38,7 @@ const Punti = window.Punti = (() => {
       const [k, una, tante, vale, conta] = COSE[n]; let minuti = 0, contati = 0, giorni = 0, fatte = 0; for (const g of Object.keys(diario)) { const m = Math.min(1440, N(O(diario[g])[n])); if (m) { minuti += m; contati += Math.min(30, m); giorni++; } }
       try { fatte = Math.min(5000, Math.floor(conta(leggi(k)))) || 0; } catch { } const punti = Math.round(contati + giorni * 5 + fatte * vale); app[n] = { punti, minuti: Math.round(minuti), giorni, fatte, cosa: fatte === 1 ? una : tante, daFatte: Math.round(fatte * vale), daMinuti: Math.round(contati), daGiorni: giorni * 5 }; totale += punti;
     }
+    for (const [k, vale, conta] of TOLTE) try { totale += (Math.min(5000, conta(leggi(k))) || 0) * vale; } catch { }
     return { totale, app, ...livello(totale) };
   }
   /* servono 100 punti per il livello 2, altri 200 per il 3, altri 300 per il 4… */

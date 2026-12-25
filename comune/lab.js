@@ -64,5 +64,5 @@ function lab(o) {
   vistaOra = [o.viste[0][0]]; disegna();
   { const s = el('script', { src: '../comune/info.js' }); s.onload = () => { const f = typeof ContoLab === 'object' && ContoLab.faccia(); $('marchio').after(Info.tasto(o.nome), ...(f ? [f] : [])); Info.coda(o.nome, () => vistaOra[0] === o.viste[0][0]); }; document.head.append(s); } // consigli e messaggi
   if (typeof ContoLab === 'object') ContoLab.segui(o.nome, o.chiave);
-  if (typeof Piu === 'object') { Piu.cancello(o.nome, [o.chiave]); if (o.nome !== 'OggiLab') Diario.segui(o.nome); }
+  if (typeof Piu === 'object') { Piu.cancello(o.nome, [o.chiave]); Diario.segui(o.nome); }
 }

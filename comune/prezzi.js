@@ -7,7 +7,6 @@ const PREZZI = {
   "offri": "",
   "suite": { "anno": "", "annoLink": "", "sempre": "", "sempreLink": "", "regalaLink": "" },
   "app": {
-    "OggiLab": { "tipo": "gratis", "prezzo": "", "link": "" },
     "LearnLab": { "tipo": "gratis", "prezzo": "", "link": "" },
     "PhoneLab": { "tipo": "gratis", "prezzo": "", "link": "" },
     "RouterLab": { "tipo": "gratis", "prezzo": "", "link": "" },

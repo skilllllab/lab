@@ -3,7 +3,6 @@
    fa = cosa ci fai, in una o due parole (è la scritta sotto l'icona nella vetrina). Tre colori: currentColor, .a (accento), .b (fondo della tessera). */
 const Icone = (() => {
   const T = {
-    OggiLab: ['Una cosa al giorno', '#b3231c', '<rect x="7" y="9" width="34" height="32" rx="5"/><path class="a" d="M7 14a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5v5H7z"/><path d="M15 5v7M33 5v7" class="l"/><path class="bl" d="m16 30 6 6 11-12"/>'],
     FocusLab: ['Concentrarti', '#ff7a45', '<path class="l5" d="M24 8a17 17 0 1 1-14.7 8.5"/><path class="al5" d="M24 25V15"/><circle class="a" cx="24" cy="25" r="4.5"/><path class="l5" d="M19 3h10"/>'],
     LearnLab: ['Usare il computer', '#ffc629', '<rect x="8" y="8" width="32" height="23" rx="4"/><path d="M3 35h42l-3 6H6z"/><path class="a" d="m22 14 13 9-6 1.4 3 6-3.6 1.8-3-6L21 30z" stroke="var(--c)" stroke-width="2" stroke-linejoin="round"/>'],
     PhoneLab: ['Usare il telefono', '#ff6a3d', '<rect x="12" y="4" width="24" height="40" rx="6"/><rect class="b" x="16" y="10" width="16" height="25" rx="1.5"/><circle class="a" cx="24" cy="22.500" r="5.500"/><path class="bl3" d="M21.500 39.500h5"/>'],
