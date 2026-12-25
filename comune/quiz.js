@@ -7,21 +7,21 @@ const Quiz = (() => {
   const D = [
     ['Cosa ti fa perdere più tempo?', [
       ['Il telefono: non so dove toccare', 'ti perdi con il telefono', { PhoneLab: 5, TruffaLab: 1 }],
-      ['Il computer: ci metto una vita', 'il computer ti fa perdere tempo', { LearnLab: 5, TastieraLab: 2 }],
+      ['Il computer: ci metto una vita', 'il computer ti fa perdere tempo', { LearnLab: 5, TastieraLab: 4 }],
       ['Le giornate: arrivo a sera e non ho finito', 'vuoi finire quello che inizi', { FocusLab: 6 }],
       ['I clienti: preventivi, messaggi, pagamenti', 'lavori con i clienti', { PreventivoLab: 5, SoldiLab: 1 }],
-      ['Niente di particolare', '', {}]]],
+      ['Niente di particolare', '', { FocusLab: 2 }]]],
     ['Cosa ti piacerebbe saper fare?', [
       ['Suonare qualcosa', 'vuoi suonare', { PianoLab: 5, RimaLab: 1 }], ['Cavarmela in inglese', 'vuoi cavartela in inglese', { EnglishLab: 5, ViaggioLab: 1 }],
       ['Ricordare meglio nomi, date e libri', 'vuoi ricordare meglio', { MemoryLab: 5, RipassoLab: 2, LibroLab: 1 }], ['Parlare senza bloccarmi', 'vuoi parlare senza bloccarti', { ParlaLab: 5, CreatorLab: 2 }],
-      ['Usare bene l\'intelligenza artificiale', 'vuoi usare bene l\'AI', { RouterLab: 5, CodiceLab: 1 }], ['Programmare', 'vuoi provare a programmare', { CodiceLab: 5, TastieraLab: 1 }]]],
+      ['Usare bene l\'intelligenza artificiale', 'vuoi usare bene l\'AI', { RouterLab: 5, CodiceLab: 1 }], ['Programmare', 'vuoi provare a programmare', { CodiceLab: 5, TastieraLab: 2 }]]],
     ['Cosa ti aspetta nelle prossime settimane?', [
-      ['Un viaggio', 'hai un viaggio in arrivo', { ViaggioLab: 5, EnglishLab: 2 }], ['Un esame o qualcosa da studiare', 'hai da studiare', { RipassoLab: 5, MemoryLab: 2, FocusLab: 1 }],
+      ['Un viaggio', 'hai un viaggio in arrivo', { ViaggioLab: 5, EnglishLab: 2 }], ['Un esame o qualcosa da studiare', 'hai da studiare', { RipassoLab: 5, FocusLab: 3, MemoryLab: 2 }],
       ['Cercare lavoro', 'cerchi lavoro', { CurriculumLab: 5, ParlaLab: 2, EnglishLab: 1 }], ['Far quadrare i conti', 'vuoi far quadrare i conti', { SoldiLab: 5, 'O vinci o smetti': 1 }],
-      ['Pubblicare dei video', 'vuoi pubblicare dei video', { VideoLab: 5, CreatorLab: 4 }], ['Le solite cose', '', { FocusLab: 1 }]]],
+      ['Pubblicare dei video', 'vuoi pubblicare dei video', { VideoLab: 5, CreatorLab: 4 }], ['Le solite cose', '', { FocusLab: 3 }]]],
     ['Cosa ti farebbe stare meglio?', [
       ['Muovermi un po\'', 'vuoi muoverti di più', { SportLab: 5 }], ['Rallentare e respirare', 'vuoi rallentare', { RespiroLab: 5, LibroLab: 1 }],
-      ['Leggere di più', 'vuoi leggere di più', { LibroLab: 5, NotizieLab: 1 }], ['Smettere di buttare soldi nel gioco', 'vuoi capire quanto ti costa il gioco', { 'O vinci o smetti': 6, SoldiLab: 2 }],
+      ['Leggere di più', 'vuoi leggere di più', { LibroLab: 5, NotizieLab: 4 }], ['Smettere di buttare soldi nel gioco', 'vuoi capire quanto ti costa il gioco', { 'O vinci o smetti': 6, SoldiLab: 2 }],
       ['Non cascare nelle truffe', 'non vuoi cascare nelle truffe', { TruffaLab: 5, PhoneLab: 1 }], ['Creare qualcosa di mio', 'vuoi creare qualcosa di tuo', { RimaLab: 4, VideoLab: 2, PianoLab: 1 }]]],
     ['Quanto tempo hai al giorno?', [
       ['Due minuti', 'hai due minuti al giorno', { RespiroLab: 2, NotizieLab: 2 }], ['Dieci minuti', 'hai dieci minuti al giorno', { RipassoLab: 1, SportLab: 1, TastieraLab: 1, EnglishLab: 1, LibroLab: 1 }],
@@ -32,6 +32,8 @@ const Quiz = (() => {
   function calcola(r, esiste) {
     const p = {}, perche = {}; r.forEach((i, q) => { const x = D[q][1][i]; if (!x) return; for (const a in x[2]) if (esiste(a)) { p[a] = (p[a] || 0) + x[2][a]; if (x[1]) (perche[a] ||= []).push([x[2][a], x[1]]); } });
     const l = Object.keys(p).sort((a, b) => p[b] - p[a]); for (const a of ['FocusLab', 'NotizieLab', 'RespiroLab']) if (l.length < 3 && !l.includes(a) && esiste(a)) l.push(a);
+    /* FocusLab c'è sempre: aiuta a trovare il tempo per le altre */
+    if (!l.slice(0, 3).includes('FocusLab') && esiste('FocusLab')) { l.splice(2, 0, 'FocusLab'); perche.FocusLab = [[1, 'ti aiuta a trovare il tempo per le altre due']]; }
     return l.slice(0, 3).map(a => ({ a, perche: (perche[a] || []).sort((x, y) => y[0] - x[0]).slice(0, 2).map(x => x[1]) }));
   }
   const CSS = `#quiz{width:min(640px,calc(100vw - 20px));padding:0;text-align:left;overflow:auto}#quiz .su{background:#2fc0b0;color:#07211f;padding:18px 22px 22px}#quiz .passi{display:flex;gap:6px;margin:0 0 16px;padding-right:58px}#quiz .passi i{flex:1;height:8px;border-radius:4px;background:rgba(7,33,31,.25)}#quiz .passi i.ok{background:#07211f}#quiz h2{font-size:clamp(1.6rem,7vw,2.4rem);line-height:1.02;margin:0;outline:0}#quiz .x{position:absolute;right:12px;top:8px;width:48px;height:48px;border:0;background:none;color:#07211f;font:700 1.9rem/1 var(--tit);cursor:pointer}
