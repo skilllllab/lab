@@ -4,4 +4,7 @@ Piccole app per imparare, creare e lavorare meglio. Funzionano nel browser, senz
 
 Sito: https://skilllllab.github.io/lab/
 
-© 2026 Antonio Muscarà. Tutti i diritti riservati. Contatto: skilllllab@gmail.com
+
+## Licenza
+
+© 2026 Antonio Muscarà (SkillllLab). Usare le app è gratis; per copiare o riusare il codice serve un permesso scritto: skilllllab@gmail.com. Le regole sono in [LICENSE](LICENSE).
