@@ -69,7 +69,7 @@ const Info = window.Info = (() => {
   function stile() {
     if (document.getElementById('info-css')) return; const s = E('style', { id: 'info-css' }), F = 'system-ui,"Segoe UI",sans-serif', CARTA = ':is(#info-fin,#info-coda,#info-piede)';
     s.textContent = `
-#alla-suite{position:relative;flex:none;display:inline-block;box-sizing:border-box;width:44px;height:44px;min-width:0;min-height:0;margin:0 0 0 -7px;padding:0;border:0;background:none;box-shadow:none;vertical-align:middle;text-decoration:none;z-index:40}#alla-suite span{position:absolute;left:6px;top:6px;display:flex;align-items:center;box-sizing:border-box;width:32px;height:32px;margin:0;padding:0;overflow:hidden;border-radius:16px;background:#2fc0b0;color:#07211f;box-shadow:0 0 0 1px #07211f30;font:700 15px/32px system-ui,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;transition:width .24s cubic-bezier(.3,1.3,.5,1)}#alla-suite span::before{content:"";flex:none;width:9px;height:9px;margin:0 10px 0 13px;box-sizing:border-box;border:solid #07211f;border-width:0 0 3px 3px;transform:rotate(45deg)}#alla-suite.apre span,#alla-suite:focus-visible span{width:114px;box-shadow:0 3px 12px #0005}#alla-suite:focus-visible{outline:0}#alla-suite:focus-visible span{outline:3px solid #f2b01e;outline-offset:2px}@media(hover:hover){#alla-suite:hover span{width:114px;box-shadow:0 3px 12px #0005}}@media(prefers-reduced-motion:reduce){#alla-suite span{transition:none}}header.marchio>a{vertical-align:middle}#alla-suite.sola{position:absolute;left:8px;top:8px;margin:0}header #indietro:not([style*=hidden])+#alla-suite{display:none}header #indietro+#alla-suite{position:absolute;margin:0;left:max(8px,calc(50% - 15rem + 8px))}
+#alla-suite{position:relative;flex:none;display:inline-block;box-sizing:border-box;width:44px;height:44px;min-width:0;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;vertical-align:middle;text-decoration:none;z-index:40;transition:width .2s ease-out,margin .2s ease-out}#alla-suite span{position:absolute;left:6px;top:6px;display:flex;align-items:center;box-sizing:border-box;width:32px;height:32px;margin:0;padding:0;overflow:hidden;border-radius:16px;background:#2fc0b0;color:#07211f;box-shadow:0 0 0 1px #07211f30;font:700 15px/32px system-ui,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;transition:width .2s ease-out}#alla-suite span::before{content:"";flex:none;width:9px;height:9px;margin:0 10px 0 13px;box-sizing:border-box;border:solid #07211f;border-width:0 0 3px 3px;transform:rotate(45deg)}#alla-suite.apre span{width:110px}#alla-suite:focus-visible{outline:0}#alla-suite:focus-visible span{outline:3px solid #f2b01e;outline-offset:2px}@media(prefers-reduced-motion:reduce){#alla-suite,#alla-suite span{transition:none}}header.marchio>a{vertical-align:middle}#alla-suite.sola{position:absolute;left:0;top:8px}header #indietro:not([style*=hidden])+#alla-suite{display:none}header #indietro+#alla-suite{position:absolute;left:0}
 ${CARTA}{--f:#fff;--t:#17191c;--m:#565b63;--r:#dfddd6;--g:#f4f2ec;color-scheme:light;background:var(--f);color:var(--t);font:17px/1.5 ${F};text-align:left;letter-spacing:0;text-transform:none;box-sizing:border-box}
 @media(prefers-color-scheme:dark){:is(#info-fin,#info-coda){--f:#1a1d23;--t:#f3f1ea;--m:#b4b8c0;--r:#3a3f4a;--g:#272b34;color-scheme:dark}}
 #info-fin{border:0;padding:0;margin:auto;width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;border-radius:18px;box-shadow:0 20px 60px #0008;position:fixed;inset:0;height:fit-content;z-index:9997;outline:0}#info-fin::backdrop{background:#0009}
@@ -146,15 +146,42 @@ ${CARTA} a.v{display:flex;align-items:center;gap:13px;box-sizing:border-box;min-
     if (document.getElementById('alla-suite')) return; const a = E('a', { id: 'alla-suite', href: '/lab/', 'aria-label': 'Torna a Suite Lab' }, E('span', { 'aria-hidden': 'true' }, 'Suite Lab')), dove = TESTE[app] && document.querySelector(TESTE[app]);
     if (app === 'PhoneLab' && document.getElementById('indietro')) document.getElementById('indietro').after(a); else if (dove) dove.prepend(a); else { a.classList.add('sola'); document.body.prepend(a); }
   }
+  /* La freccetta sta contro il bordo sinistro e non copre mai niente: quando si apre, se lo spazio non basta sposta il nome dell'app. Se nemmeno così ci sta, resta chiusa. */
+  let naturale = 0; const CHIUSA = 44, APERTA = 124;
+  function posa(a, aperta) {
+    if (getComputedStyle(a).position === 'absolute') { a.style.width = aperta ? '118px' : ''; return; }
+    const w = aperta ? 118 : CHIUSA; a.style.width = w + 'px'; a.style.marginLeft = -naturale + 'px'; a.style.marginRight = Math.max(naturale, aperta ? APERTA : CHIUSA) - w + 'px';
+  }
+  function misura() {
+    const a = document.getElementById('alla-suite'); if (!a) return; a.style.transition = 'none'; a.style.left = ''; a.style.width = CHIUSA + 'px'; a.style.marginLeft = a.style.marginRight = '0px'; if (getComputedStyle(a).position !== 'absolute') { const n = a.getBoundingClientRect().left + scrollX, metti = bordo => { a.style.left = ''; naturale = n - bordo; posa(a, false); const d = a.getBoundingClientRect().left + scrollX - bordo; if (Math.abs(d) > .5) a.style.left = -d + 'px'; }; const testa = a.closest('header') || a.parentElement, r = a.getBoundingClientRect(); a.style.pointerEvents = 'none'; const sotto = document.elementFromPoint(10, r.top + 22); a.style.pointerEvents = '';
+      metti(sotto && !testa.contains(sotto) && !sotto.contains(testa) ? Math.max(0, testa.getBoundingClientRect().left + scrollX) : 0); /* se a sinistra c'è un menu di lato, si mette subito dopo */ }
+    a.classList.remove('apre'); void a.offsetWidth; a.style.transition = ''; if (matchMedia('(hover:hover)').matches && a.matches(':hover')) apriFreccia(a);
+  }
+  function copre(a) { // c'è del testo o un pulsante sotto la scritta aperta?
+    const r = a.getBoundingClientRect(); for (let x = r.left + 48; x < r.left + 118; x += 7) for (const y of [r.top + 12, r.top + 22, r.top + 32]) for (const e of document.elementsFromPoint(x, y)) {
+      if (e === a || a.contains(e)) continue; if (/^(IMG|SVG|BUTTON|INPUT|SELECT|TEXTAREA|VIDEO|CANVAS)$/i.test(e.tagName)) return true;
+      for (const n of e.childNodes) if (n.nodeType === 3 && n.data.trim()) { const g = document.createRange(); g.selectNodeContents(n); if ([...g.getClientRects()].some(q => x >= q.left - 3 && x <= q.right + 3 && y >= q.top && y <= q.bottom)) return true; }
+    } return false;
+  }
+  function apriFreccia(a) {
+    if (a.classList.contains('apre')) return true; const p = a.parentElement, h = p.offsetHeight, l = document.documentElement.scrollWidth, tr = a.style.transition; a.style.transition = 'none'; posa(a, true); const no = p.offsetHeight !== h || document.documentElement.scrollWidth > l || copre(a); posa(a, false); void a.offsetWidth; a.style.transition = tr;
+    if (no) { a.title = 'Torna a Suite Lab'; return false; } a.removeAttribute('title'); posa(a, true); a.classList.add('apre'); return true;
+  }
+  function chiudiFreccia(a) { a.classList.remove('apre'); posa(a, false); }
+  function seguiFreccia() {
+    const a = document.getElementById('alla-suite'); if (!a || a.dataset.pronta) return; a.dataset.pronta = '1'; misura(); addEventListener('resize', misura); addEventListener('load', misura); if (document.fonts) document.fonts.ready.then(misura);
+    a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') apriFreccia(a); }); a.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') chiudiFreccia(a); });
+    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) apriFreccia(a); }); a.addEventListener('blur', () => chiudiFreccia(a));
+  }
   /* col dito: si apre, si legge «Suite Lab» e si torna. Le prime tre volte si apre da sola, così si capisce a cosa serve */
   addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('#alla-suite'); if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.defaultPrevented) return; const s = a.firstElementChild; if (s.offsetWidth > 100) return;
-    e.preventDefault(); a.classList.add('apre'); setTimeout(() => { location.href = a.href; }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 480);
+    const a = e.target.closest && e.target.closest('#alla-suite'); if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.defaultPrevented) return; if (a.classList.contains('apre') || !apriFreccia(a)) return;
+    e.preventDefault(); setTimeout(() => { location.href = a.href; }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 480);
   });
-  addEventListener('pageshow', e => { const a = document.getElementById('alla-suite'); if (a && e.persisted) a.classList.remove('apre'); });
+  addEventListener('pageshow', e => { const a = document.getElementById('alla-suite'); if (a && e.persisted) chiudiFreccia(a); });
   function presentaFreccia() {
-    const K = 'lab.freccia.v1', a = document.getElementById('alla-suite'); if (!a) return; let n = 3; try { n = +localStorage.getItem(K) || 0; if (n < 3) localStorage.setItem(K, String(n + 1)); } catch { } if (n > 2) return;
-    setTimeout(() => { a.classList.add('apre'); setTimeout(() => a.classList.remove('apre'), 2600); }, 700);
+    seguiFreccia(); const K = 'lab.freccia.v1', a = document.getElementById('alla-suite'); if (!a) return; let n = 3; try { n = +localStorage.getItem(K) || 0; if (n < 3) localStorage.setItem(K, String(n + 1)); } catch { } if (n > 2) return;
+    setTimeout(() => { if (apriFreccia(a)) setTimeout(() => { if (!a.matches(':hover')) chiudiFreccia(a); }, 2600); }, 700);
   }
   /* app con una pagina propria: una striscia in fondo */
   function piede(app) { stile(); if (document.getElementById('info-piede')) return; ritorno(app); presentaFreccia(); document.body.append(E('section', { id: 'info-piede', 'aria-label': 'Info' }, E('div', { class: 'az' }, riquadro('consigli', 'Consigli per usarla', () => apri(app)), riquadro('manda', 'Mandala a un amico', () => condividi(app)), riquadro('scrivi', 'Scrivi a SkillllLab', () => scrivi(app))))); arrivano.then(() => { const p = document.getElementById('info-piede'); p.prepend(...seguito(app, 'Continua con')); if (window.Metro) Metro.avvia(app); }); }
