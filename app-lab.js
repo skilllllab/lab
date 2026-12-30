@@ -3,6 +3,7 @@ if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = func
 /* Elenco della suite. Si cambia solo qui.
    tipo: 'gratis' | 'una' (si paga una volta) | 'mese' (abbonamento)
    qui: file sul computer (relativo a questa cartella); online: indirizzo pubblico, solo se è già pubblicata; chiave: dati salvati, per dire «già iniziata» e per la copia unica (chiave2 se l'app ne ha due).
+   nata: giorno in cui è uscita (AAAA-MM-GG); per 30 giorni sta davanti nelle immagini da scorrere, con scritto «Creata oggi», «Creata ieri» o la data.
    Mai mettere qui le chiavi di RouterLab: fra i suoi dati c'è la chiave dell'AI, che non deve finire in una copia. */
 const APP_LAB = [
   { n: 'FocusLab', i: 'focus.png', t: 'Organizzi la giornata, le abitudini e il diario.', per: 'lavoro', tipo: 'gratis', online: 'https://skilllllab.github.io/focuslab/' },
@@ -15,7 +16,7 @@ const APP_LAB = [
   { n: 'MemoryLab', i: 'memoria', t: 'Alleni la memoria con tecniche vere e giochi.', per: 'imparare', tipo: 'gratis', chiave: 'tecnichememoria.v1', qui: '../Tecniche di memoria/index.html', online: 'MemoryLab/' },
   { n: 'EnglishLab', i: 'english', t: 'Le frasi inglesi che servono, dette ad alta voce.', per: 'imparare', tipo: 'gratis', chiave: 'englishlab.v1', qui: 'EnglishLab/index.html' },
   { n: 'PianoLab', i: 'piano', t: 'Suoni canzoni famose seguendo i tasti accesi.', per: 'creare', tipo: 'gratis', chiave: 'pianolab.v1', qui: 'PianoLab/index.html' },
-  { n: 'CanzoneLab', i: 'canzone', t: 'Senti ogni genere e ogni suono, poi crei la tua canzone con l\'AI o con la tua voce.', per: 'creare', tipo: 'gratis', chiave: 'canzonelab', qui: '../Corso canzoni con AI/index.html', online: 'CanzoneLab/' },
+  { n: 'CanzoneLab', i: 'canzone', t: 'Senti ogni genere e ogni suono, poi crei la tua canzone con l\'AI o con la tua voce.', per: 'creare', tipo: 'gratis', chiave: 'canzonelab', nata: '2026-12-30', qui: '../Corso canzoni con AI/index.html', online: 'CanzoneLab/' },
   { n: 'RimaLab', i: 'rima', t: 'Scrivi testi, le rime si colorano da sole e ti alleni nel freestyle.', per: 'creare', tipo: 'gratis', chiave: 'rimalab.v1', qui: 'RimaLab/index.html' },
   { n: 'ParlaLab', i: 'parla', t: 'Ti alleni a casa a parlare davanti agli altri.', per: 'bene', tipo: 'gratis', chiave: 'parlalab.v1', qui: 'ParlaLab/index.html' },
   { n: 'CodiceLab', i: 'codice', t: 'Scrivi i primi programmi anche se non l\'hai mai fatto.', per: 'imparare', tipo: 'gratis', chiave: 'codicelab.v1', qui: 'CodiceLab/index.html' },
