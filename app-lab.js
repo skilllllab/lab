@@ -12,6 +12,7 @@ const APP_LAB = [
   { n: 'RouterLab', i: 'router', t: 'Scrive meglio le richieste per l\'AI e ti dice quale usare.', per: 'lavoro', tipo: 'gratis', online: 'https://skilllllab.github.io/Router-Lab/' },
   { n: 'CreatorLab', i: 'creator', t: 'Impari a parlare in video, a usare OBS e a pubblicare.', per: 'creare', tipo: 'gratis', chiave: 'creatorlab.v1', qui: 'CreatorLab/index.html' },
   { n: 'VideoLab', i: 'video', t: 'Prepari un video per YouTube, dall\'idea alla copertina.', per: 'creare', tipo: 'gratis', chiave: 'videolab.v1', qui: '../VideoLab/index.html', online: 'VideoLab/' },
+  { n: 'ProgettoLab', i: 'progetto', t: 'Rispondi alle domande, fai i conti e stampi il piano del tuo progetto.', per: 'lavoro', tipo: 'gratis', chiave: 'progettolab.v1', nata: '2026-12-30', qui: '../ProgettoLab/index.html', online: 'ProgettoLab/' },
   { n: 'PreventivoLab', i: 'preventivo', t: 'Fai preventivi e sai sempre chi deve ancora pagarti.', per: 'lavoro', tipo: 'gratis', chiave: 'preventivolab.v1', qui: '../PreventivoLab/index.html', online: 'PreventivoLab/' },
   { n: 'MemoryLab', i: 'memoria', t: 'Alleni la memoria con tecniche vere e giochi.', per: 'imparare', tipo: 'gratis', chiave: 'tecnichememoria.v1', qui: '../Tecniche di memoria/index.html', online: 'MemoryLab/' },
   { n: 'EnglishLab', i: 'english', t: 'Le frasi inglesi che servono, dette ad alta voce.', per: 'imparare', tipo: 'gratis', chiave: 'englishlab.v1', qui: 'EnglishLab/index.html' },

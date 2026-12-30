@@ -21,6 +21,7 @@ const PREZZI = {
     "EnglishLab": { "tipo": "gratis", "prezzo": "", "link": "" },
     "CodiceLab": { "tipo": "gratis", "prezzo": "", "link": "" },
     "PianoLab": { "tipo": "gratis", "prezzo": "", "link": "" },
+    "ProgettoLab": { "tipo": "gratis", "prezzo": "", "link": "" },
     "CanzoneLab": { "tipo": "gratis", "prezzo": "", "link": "" },
     "RimaLab": { "tipo": "gratis", "prezzo": "", "link": "" },
     "ViaggioLab": { "tipo": "gratis", "prezzo": "", "link": "" },

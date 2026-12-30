@@ -11,6 +11,7 @@ const Metro = window.Metro = (() => {
     RouterLab: ['L\'AI capisce al primo colpo cosa vuoi', 'Meno tentativi e meno tempo perso', 'I prompt migliori li ritrovi quando servono'],
     CreatorLab: ['La camera smette di farti paura, un passo alla volta', 'Sai già cosa dire prima di premere registra', 'I primi video li fai senza comprare niente'],
     VideoLab: ['Titolo, copertina e copione pronti prima di girare', 'Vedi la copertina come la vedrà chi scorre', 'Non dimentichi niente prima di pubblicare'],
+    ProgettoLab: ['Una domanda alla volta, e il piano si riempie', 'I conti li fa l\'app, le cifre le metti tu', 'Alla fine stampi un documento vero'],
     PreventivoLab: ['Un preventivo ordinato mentre sei ancora dal cliente', 'I conti e l\'IVA li fa l\'app', 'Sai chi ti deve ancora rispondere'],
     MemoryLab: ['Ricordi nomi, numeri e liste con trucchi veri', 'Capisci perché funzionano', 'Li usi il giorno stesso, anche per la spesa'],
     EnglishLab: ['Le frasi giuste per bar, aeroporto e albergo', 'Le dici a voce alta, non le leggi e basta', 'Ti fa ripassare quelle che stai per scordare'],
