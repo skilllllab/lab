@@ -15,6 +15,7 @@ const Metro = window.Metro = (() => {
     MemoryLab: ['Ricordi nomi, numeri e liste con trucchi veri', 'Capisci perché funzionano', 'Li usi il giorno stesso, anche per la spesa'],
     EnglishLab: ['Le frasi giuste per bar, aeroporto e albergo', 'Le dici a voce alta, non le leggi e basta', 'Ti fa ripassare quelle che stai per scordare'],
     PianoLab: ['Suoni una canzone vera già oggi', 'Non serve saper leggere la musica', 'Sale di difficoltà quando sei pronto tu'],
+    CanzoneLab: ['Senti ogni genere prima di sceglierlo', 'Sai cosa scrivere a Suno e a Gemini', 'Le canzoni restano tue, sul tuo telefono'],
     RimaLab: ['Trovi la rima quando ti manca', 'Scrivi e provi sulla base nello stesso posto', 'I testi restano tuoi, sul tuo telefono'],
     ParlaLab: ['Un gradino alla volta la paura si abbassa', 'Sai come iniziare e come chiudere', 'Senti da solo quanto migliori'],
     CodiceLab: ['Il primo programma lo scrivi tra cinque minuti', 'Gli errori te li spiega in italiano', 'Vedi il codice girare un passo alla volta'],

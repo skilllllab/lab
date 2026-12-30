@@ -15,6 +15,7 @@ const APP_LAB = [
   { n: 'MemoryLab', i: 'memoria', t: 'Alleni la memoria con tecniche vere e giochi.', per: 'imparare', tipo: 'gratis', chiave: 'tecnichememoria.v1', qui: '../Tecniche di memoria/index.html', online: 'MemoryLab/' },
   { n: 'EnglishLab', i: 'english', t: 'Le frasi inglesi che servono, dette ad alta voce.', per: 'imparare', tipo: 'gratis', chiave: 'englishlab.v1', qui: 'EnglishLab/index.html' },
   { n: 'PianoLab', i: 'piano', t: 'Suoni canzoni famose seguendo i tasti accesi.', per: 'creare', tipo: 'gratis', chiave: 'pianolab.v1', qui: 'PianoLab/index.html' },
+  { n: 'CanzoneLab', i: 'canzone', t: 'Senti ogni genere e ogni suono, poi crei la tua canzone con l\'AI o con la tua voce.', per: 'creare', tipo: 'gratis', chiave: 'canzonelab', qui: '../Corso canzoni con AI/index.html', online: 'CanzoneLab/' },
   { n: 'RimaLab', i: 'rima', t: 'Scrivi testi, le rime si colorano da sole e ti alleni nel freestyle.', per: 'creare', tipo: 'gratis', chiave: 'rimalab.v1', qui: 'RimaLab/index.html' },
   { n: 'ParlaLab', i: 'parla', t: 'Ti alleni a casa a parlare davanti agli altri.', per: 'bene', tipo: 'gratis', chiave: 'parlalab.v1', qui: 'ParlaLab/index.html' },
   { n: 'CodiceLab', i: 'codice', t: 'Scrivi i primi programmi anche se non l\'hai mai fatto.', per: 'imparare', tipo: 'gratis', chiave: 'codicelab.v1', qui: 'CodiceLab/index.html' },

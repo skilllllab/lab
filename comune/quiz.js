@@ -12,7 +12,7 @@ const Quiz = (() => {
       ['I clienti: preventivi, messaggi, pagamenti', 'lavori con i clienti', { PreventivoLab: 5, SoldiLab: 1 }],
       ['Niente di particolare', '', { FocusLab: 2 }]]],
     ['Cosa ti piacerebbe saper fare?', [
-      ['Suonare qualcosa', 'vuoi suonare', { PianoLab: 5, RimaLab: 1 }], ['Cavarmela in inglese', 'vuoi cavartela in inglese', { EnglishLab: 5, ViaggioLab: 1 }],
+      ['Suonare qualcosa', 'vuoi suonare', { PianoLab: 5, CanzoneLab: 2, RimaLab: 1 }], ['Cavarmela in inglese', 'vuoi cavartela in inglese', { EnglishLab: 5, ViaggioLab: 1 }],
       ['Ricordare meglio nomi, date e libri', 'vuoi ricordare meglio', { MemoryLab: 5, RipassoLab: 2, LibroLab: 1 }], ['Parlare senza bloccarmi', 'vuoi parlare senza bloccarti', { ParlaLab: 5, CreatorLab: 2 }],
       ['Usare bene l\'intelligenza artificiale', 'vuoi usare bene l\'AI', { RouterLab: 5, CodiceLab: 1 }], ['Programmare', 'vuoi provare a programmare', { CodiceLab: 5, TastieraLab: 2 }]]],
     ['Cosa ti aspetta nelle prossime settimane?', [
@@ -22,7 +22,7 @@ const Quiz = (() => {
     ['Cosa ti farebbe stare meglio?', [
       ['Muovermi un po\'', 'vuoi muoverti di più', { SportLab: 5 }], ['Rallentare e respirare', 'vuoi rallentare', { RespiroLab: 5, LibroLab: 1 }],
       ['Leggere di più', 'vuoi leggere di più', { LibroLab: 5, NotizieLab: 4 }], ['Smettere di buttare soldi nel gioco', 'vuoi capire quanto ti costa il gioco', { 'O vinci o smetti': 6, SoldiLab: 2 }],
-      ['Non cascare nelle truffe', 'non vuoi cascare nelle truffe', { TruffaLab: 5, PhoneLab: 1 }], ['Creare qualcosa di mio', 'vuoi creare qualcosa di tuo', { RimaLab: 4, VideoLab: 2, PianoLab: 1 }]]],
+      ['Non cascare nelle truffe', 'non vuoi cascare nelle truffe', { TruffaLab: 5, PhoneLab: 1 }], ['Creare qualcosa di mio', 'vuoi creare qualcosa di tuo', { CanzoneLab: 5, RimaLab: 4, VideoLab: 2, PianoLab: 1 }]]],
     ['Quanto tempo hai al giorno?', [
       ['Due minuti', 'hai due minuti al giorno', { RespiroLab: 2, NotizieLab: 2 }], ['Dieci minuti', 'hai dieci minuti al giorno', { RipassoLab: 1, SportLab: 1, TastieraLab: 1, EnglishLab: 1, LibroLab: 1 }],
       ['Mezz\'ora o più', 'hai tempo per imparare con calma', { PianoLab: 1, CodiceLab: 1, LearnLab: 1, CreatorLab: 1, MemoryLab: 1 }]]]];
