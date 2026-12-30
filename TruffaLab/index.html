@@ -250,7 +250,7 @@ function vScena(metti, id) {
   function passo(n) {
     const p = s.passi[n], voce = p.dice.join(' ');
     corpo.replaceChildren(telefono(testa(), storia.map(x => el('div', { c: 'fumetto tu' }, x)), p.dice.map(x => el('div', { c: 'fumetto' }, conLnk(x)))),
-      chiamata && el('div', { c: 'fila' }, bott('Senti la voce', () => parla(voce))),
+      ...(chiamata ? [el('div', { c: 'fila' }, bott('Senti la voce', () => parla(voce)))] : []),
       el('h2', {}, 'Cosa fai?'), el('div', { c: 'scelte' }, p.s.map(([t, va]) => bott(t, () => { zitto(); storia.push(t); typeof va === 'number' ? passo(va) : fine(va); }))));
     if (chiamata && D.suono) parla(voce);
     cima();
